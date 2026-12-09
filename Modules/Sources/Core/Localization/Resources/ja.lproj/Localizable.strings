@@ -1,6 +1,7 @@
 /* Common */
 "common.cancel" = "キャンセル";
 "common.clear" = "クリア";
+"common.save" = "保存";
 "common.done" = "完了";
 "common.copied_to_clipboard" = "クリップボードにコピーしました";
 
@@ -46,6 +47,18 @@
 "file_browser.overlay_button_size_small" = "小";
 "file_browser.overlay_button_size_medium" = "中";
 "file_browser.overlay_button_size_large" = "大";
+"file_browser.rating_on_save" = "保存時にレーティングを付与";
+"file_browser.rating_on_save_footer" = "このアプリで設定した星を、写真ライブラリ側のレーティングとして保存時に付与します。iOS 27以降で有効です。";
+"file_browser.keyword_periods.title" = "キーワード期間";
+"file_browser.keyword_periods.footer" = "保存時に、撮影日時が期間内の写真へ期間名をキーワードとして付与します。期間は重複してもかまいません。iOS 27以降で有効です。";
+"file_browser.keyword_periods.empty" = "期間がありません";
+"file_browser.keyword_periods.empty_description" = "＋をタップして、期間とキーワードを追加します。";
+"file_browser.keyword_periods.add" = "期間を追加";
+"file_browser.keyword_periods.edit" = "期間を編集";
+"file_browser.keyword_periods.name" = "キーワード";
+"file_browser.keyword_periods.start" = "開始";
+"file_browser.keyword_periods.end" = "終了";
+"file_browser.keyword_periods.invalid_range" = "終了は開始より後にしてください。";
 "file_browser.advanced_settings" = "詳細設定";
 "file_browser.save_all" = "全て保存";
 "file_browser.bulk_save_title" = "写真を保存中";

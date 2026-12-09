@@ -22,17 +22,22 @@ public enum ScreenType {
         onChange: (RatingFilter?, Set<PhotoColorLabel>, SavedFilter?, CaptureDateFilter?) -> Void
     )
 
+    /// キーワード期間の一覧・編集画面（push表示）。期間の追加・編集・削除はこの画面内で完結する。
+    case fileBrowserKeywordPeriods
+
     /// 詳細設定画面。各 onChange 系クロージャで変更を呼び出し側へ通知する。
     case fileBrowserAdvancedSettings(
         isRatingEnabled: Bool,
+        isRatingOnSaveEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
         buttonAutoAdvanceIntervalMilliseconds: Int,
         overlayButtonSize: PhotoViewerOverlayButtonSize,
         onRatingEnabledChange: (Bool) -> Void,
+        onRatingOnSaveEnabledChange: (Bool) -> Void,
         onPipAutoAdvanceIntervalSecondsChange: (Int) -> Void,
         onButtonAutoAdvanceIntervalMillisecondsChange: (Int) -> Void,
         onOverlayButtonSizeChange: (PhotoViewerOverlayButtonSize) -> Void,
-        onClearCacheRequested: () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
+        onClearCacheRequested: () -> (isRatingEnabled: Bool, isRatingOnSaveEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     )
 
     /// 「全て保存」の進捗オーバーレイ。onURLSaved は1枚保存完了ごとに保存先 URL と日時を通知する。

@@ -10,6 +10,7 @@ public enum L10n {
     public enum Common {
         public static var cancel: String { tr("common.cancel") }
         public static var clear: String { tr("common.clear") }
+        public static var save: String { tr("common.save") }
         public static var done: String { tr("common.done") }
         public static var copiedToClipboard: String { tr("common.copied_to_clipboard") }
     }
@@ -64,6 +65,22 @@ public enum L10n {
         public static var overlayButtonSizeSmall: String { tr("file_browser.overlay_button_size_small") }
         public static var overlayButtonSizeMedium: String { tr("file_browser.overlay_button_size_medium") }
         public static var overlayButtonSizeLarge: String { tr("file_browser.overlay_button_size_large") }
+
+        public static var ratingOnSave: String { tr("file_browser.rating_on_save") }
+        public static var ratingOnSaveFooter: String { tr("file_browser.rating_on_save_footer") }
+
+        public enum KeywordPeriods {
+            public static var title: String { tr("file_browser.keyword_periods.title") }
+            public static var footer: String { tr("file_browser.keyword_periods.footer") }
+            public static var empty: String { tr("file_browser.keyword_periods.empty") }
+            public static var emptyDescription: String { tr("file_browser.keyword_periods.empty_description") }
+            public static var add: String { tr("file_browser.keyword_periods.add") }
+            public static var edit: String { tr("file_browser.keyword_periods.edit") }
+            public static var name: String { tr("file_browser.keyword_periods.name") }
+            public static var start: String { tr("file_browser.keyword_periods.start") }
+            public static var end: String { tr("file_browser.keyword_periods.end") }
+            public static var invalidRange: String { tr("file_browser.keyword_periods.invalid_range") }
+        }
 
         public static var advancedSettings: String { tr("file_browser.advanced_settings") }
         public static var saveAll: String { tr("file_browser.save_all") }

@@ -1,6 +1,7 @@
 /* Common */
 "common.cancel" = "Cancel";
 "common.clear" = "Clear";
+"common.save" = "Save";
 "common.done" = "Done";
 "common.copied_to_clipboard" = "Copied to clipboard";
 
@@ -46,6 +47,18 @@
 "file_browser.overlay_button_size_small" = "Small";
 "file_browser.overlay_button_size_medium" = "Medium";
 "file_browser.overlay_button_size_large" = "Large";
+"file_browser.rating_on_save" = "Add Rating When Saving";
+"file_browser.rating_on_save_footer" = "Adds the stars set in this app as the photo's rating in the Photos library when saving. Requires iOS 27 or later.";
+"file_browser.keyword_periods.title" = "Keyword Periods";
+"file_browser.keyword_periods.footer" = "When saving, photos whose capture date falls within a period get its name as a keyword. Periods may overlap. Requires iOS 27 or later.";
+"file_browser.keyword_periods.empty" = "No Periods";
+"file_browser.keyword_periods.empty_description" = "Tap + to add a period and its keyword.";
+"file_browser.keyword_periods.add" = "Add Period";
+"file_browser.keyword_periods.edit" = "Edit Period";
+"file_browser.keyword_periods.name" = "Keyword";
+"file_browser.keyword_periods.start" = "Start";
+"file_browser.keyword_periods.end" = "End";
+"file_browser.keyword_periods.invalid_range" = "The end must be after the start.";
 "file_browser.advanced_settings" = "Advanced Settings";
 "file_browser.save_all" = "Save All";
 "file_browser.bulk_save_title" = "Saving Photos";

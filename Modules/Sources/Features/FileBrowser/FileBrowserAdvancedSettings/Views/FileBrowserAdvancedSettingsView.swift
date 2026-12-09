@@ -5,7 +5,7 @@ import SwiftUI
 // MARK: - FileBrowserAdvancedSettingsView
 
 /// 設定メニューの「詳細設定」からpushで表示する詳細設定画面。
-/// レーティング機能のオンオフ・PiP自動送り間隔・長押し連続送り間隔・オーバーレイボタンサイズ・キャッシュ消去をひとつの画面にまとめる。
+/// レーティング機能のオンオフ・保存時のレーティング付与（iOS 27以降）・PiP自動送り間隔・長押し連続送り間隔・オーバーレイボタンサイズ・キャッシュ消去をひとつの画面にまとめる。
 public struct FileBrowserAdvancedSettingsView: View {
 
     // FileBrowserAdvancedSettingsViewControllerから渡された値をこのViewが保持する。
@@ -21,6 +21,15 @@ public struct FileBrowserAdvancedSettingsView: View {
         Form {
             Section {
                 Toggle(L10n.FileBrowser.ratingFeature, isOn: $viewModel.isRatingEnabled)
+            }
+
+            // 保存時のレーティング・キーワード付与はiOS 27以降のPhotoKitでのみ反映されるため、それ未満では表示しない
+            if #available(iOS 27.0, *) {
+                Section {
+                    Toggle(L10n.FileBrowser.ratingOnSave, isOn: $viewModel.isRatingOnSaveEnabled)
+                } footer: {
+                    Text(L10n.FileBrowser.ratingOnSaveFooter)
+                }
             }
 
             Section {

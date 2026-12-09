@@ -16,6 +16,7 @@ final class AppScreenProvider: ScreenProviding {
     private let savedDateStore: any SavedDateStoreProtocol
     private let ratingStore: any PhotoRatingStoreProtocol
     private let colorLabelStore: any ColorLabelStoreProtocol
+    private let keywordPeriodStore: any KeywordPeriodStoreProtocol
     private let settingsStore: any UserDefaultsSettingsStoreProtocol<UserDefaultsSettings>
     private let photoCollectionStore: any PhotoCollectionStoreProtocol
 
@@ -29,6 +30,7 @@ final class AppScreenProvider: ScreenProviding {
         savedDateStore: any SavedDateStoreProtocol,
         ratingStore: any PhotoRatingStoreProtocol,
         colorLabelStore: any ColorLabelStoreProtocol,
+        keywordPeriodStore: any KeywordPeriodStoreProtocol,
         settingsStore: any UserDefaultsSettingsStoreProtocol<UserDefaultsSettings>,
         photoCollectionStore: any PhotoCollectionStoreProtocol
     ) {
@@ -39,6 +41,7 @@ final class AppScreenProvider: ScreenProviding {
         self.savedDateStore = savedDateStore
         self.ratingStore = ratingStore
         self.colorLabelStore = colorLabelStore
+        self.keywordPeriodStore = keywordPeriodStore
         self.settingsStore = settingsStore
         self.photoCollectionStore = photoCollectionStore
     }
@@ -62,12 +65,17 @@ final class AppScreenProvider: ScreenProviding {
                 onChange: onChange
             )
 
+        case .fileBrowserKeywordPeriods:
+            return FileBrowserKeywordPeriodsViewController(keywordPeriodStore: keywordPeriodStore)
+
         case .fileBrowserAdvancedSettings(
             let isRatingEnabled,
+            let isRatingOnSaveEnabled,
             let pipAutoAdvanceIntervalSeconds,
             let buttonAutoAdvanceIntervalMilliseconds,
             let overlayButtonSize,
             let onRatingEnabledChange,
+            let onRatingOnSaveEnabledChange,
             let onPipAutoAdvanceIntervalSecondsChange,
             let onButtonAutoAdvanceIntervalMillisecondsChange,
             let onOverlayButtonSizeChange,
@@ -75,10 +83,12 @@ final class AppScreenProvider: ScreenProviding {
         ):
             return FileBrowserAdvancedSettingsViewController(
                 isRatingEnabled: isRatingEnabled,
+                isRatingOnSaveEnabled: isRatingOnSaveEnabled,
                 pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,
                 buttonAutoAdvanceIntervalMilliseconds: buttonAutoAdvanceIntervalMilliseconds,
                 overlayButtonSize: overlayButtonSize,
                 onRatingEnabledChange: onRatingEnabledChange,
+                onRatingOnSaveEnabledChange: onRatingOnSaveEnabledChange,
                 onPipAutoAdvanceIntervalSecondsChange: onPipAutoAdvanceIntervalSecondsChange,
                 onButtonAutoAdvanceIntervalMillisecondsChange: onButtonAutoAdvanceIntervalMillisecondsChange,
                 onOverlayButtonSizeChange: onOverlayButtonSizeChange,
@@ -87,7 +97,11 @@ final class AppScreenProvider: ScreenProviding {
 
         case .fileBrowserBulkSave(let urls, let onURLSaved):
             let dependencies = FileBrowserBulkSaveDependencies(
-                photoLibrary: PhotoLibraryService(settings: settingsStore),
+                photoLibrary: PhotoLibraryService(
+                    settings: settingsStore,
+                    ratingStore: ratingStore,
+                    keywordPeriodStore: keywordPeriodStore
+                ),
                 savedDateStore: savedDateStore,
                 hapticsService: HapticsService()
             )
@@ -119,7 +133,11 @@ final class AppScreenProvider: ScreenProviding {
         let dependencies = PhotoViewerDependencies(
             imageLoader: imageLoaderService,
             exifService: exifService,
-            photoLibrary: PhotoLibraryService(settings: settingsStore),
+            photoLibrary: PhotoLibraryService(
+                settings: settingsStore,
+                ratingStore: ratingStore,
+                keywordPeriodStore: keywordPeriodStore
+            ),
             savedDateStore: savedDateStore,
             ratingStore: ratingStore,
             colorLabelStore: colorLabelStore,

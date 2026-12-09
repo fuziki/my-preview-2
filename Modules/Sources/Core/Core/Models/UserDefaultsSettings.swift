@@ -143,6 +143,8 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
     public var buttonAutoAdvanceIntervalMilliseconds: Int
     /// フォトビューアのレーティングバー・PiP+回転バーのボタンサイズ
     public var overlayButtonSize: PhotoViewerOverlayButtonSize
+    /// 写真保存時に、このアプリで設定した星を写真ライブラリのレーティングとして付与するか（iOS 27以降）
+    public var isRatingOnSaveEnabled: Bool
 
     init(
         viewMode: ViewMode,
@@ -158,7 +160,8 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
         orientationLock: PhotoViewerOrientationLock,
         pipAutoAdvanceIntervalSeconds: Int,
         buttonAutoAdvanceIntervalMilliseconds: Int,
-        overlayButtonSize: PhotoViewerOverlayButtonSize
+        overlayButtonSize: PhotoViewerOverlayButtonSize,
+        isRatingOnSaveEnabled: Bool
     ) {
         self.viewMode = viewMode
         self.saveFormat = saveFormat
@@ -174,6 +177,7 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
         self.pipAutoAdvanceIntervalSeconds = pipAutoAdvanceIntervalSeconds
         self.buttonAutoAdvanceIntervalMilliseconds = buttonAutoAdvanceIntervalMilliseconds
         self.overlayButtonSize = overlayButtonSize
+        self.isRatingOnSaveEnabled = isRatingOnSaveEnabled
     }
 
     /// デフォルト値の定義箇所はここのみ
@@ -192,7 +196,8 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
             orientationLock: .followSystem,
             pipAutoAdvanceIntervalSeconds: 5,
             buttonAutoAdvanceIntervalMilliseconds: 120,
-            overlayButtonSize: .small
+            overlayButtonSize: .small,
+            isRatingOnSaveEnabled: true
         )
     }
 
@@ -214,6 +219,7 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
             \.pipAutoAdvanceIntervalSeconds: "UserDefaultsSettingsStore.pipAutoAdvanceIntervalSeconds",
             \.buttonAutoAdvanceIntervalMilliseconds: "UserDefaultsSettingsStore.buttonAutoAdvanceIntervalMilliseconds",
             \.overlayButtonSize: "UserDefaultsSettingsStore.overlayButtonSize",
+            \.isRatingOnSaveEnabled: "UserDefaultsSettingsStore.isRatingOnSaveEnabled",
         ]
     }
 }

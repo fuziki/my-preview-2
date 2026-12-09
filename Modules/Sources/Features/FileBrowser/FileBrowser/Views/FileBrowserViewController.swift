@@ -195,16 +195,23 @@ public final class FileBrowserViewController: UIViewController {
         primaryAction: UIAction { [weak self] _ in self?.presentFilterSheet() }
     )
 
+    /// キーワード期間の設定画面を開くボタン（フィルターボタンの左隣）
+    private lazy var keywordPeriodsBarButtonItem = UIBarButtonItem(
+        image: UIImage(systemName: "calendar"),
+        primaryAction: UIAction { [weak self] _ in self?.pushKeywordPeriods() }
+    )
+
     private func setupNavigationBar() {
         updateNavigationBarItems()
     }
 
-    /// レーティング設定に応じてフィルターボタン（設定ボタンの左）の表示を切り替える
+    /// レーティング設定に応じてフィルターボタン（設定ボタンの左）の表示を切り替える。
+    /// キーワード期間ボタンはレーティング機能と無関係なので常にフィルターボタンの左へ表示する
     private func updateNavigationBarItems() {
         if viewModel.isRatingEnabled {
-            navigationItem.rightBarButtonItems = [settingsBarButtonItem, filterBarButtonItem]
+            navigationItem.rightBarButtonItems = [settingsBarButtonItem, filterBarButtonItem, keywordPeriodsBarButtonItem]
         } else {
-            navigationItem.rightBarButtonItems = [settingsBarButtonItem]
+            navigationItem.rightBarButtonItems = [settingsBarButtonItem, keywordPeriodsBarButtonItem]
         }
         updateFilterButtonAppearance()
     }
@@ -251,12 +258,20 @@ public final class FileBrowserViewController: UIViewController {
         present(filterViewController, animated: true)
     }
 
+    /// キーワード期間の設定画面をpushで表示する。
+    /// 期間の追加・編集・削除は画面内で完結し、呼び出し元への通知は不要。
+    private func pushKeywordPeriods() {
+        let keywordPeriodsViewController = screenProvider.makeViewController(.fileBrowserKeywordPeriods)
+        navigationController?.pushViewController(keywordPeriodsViewController, animated: true)
+    }
+
     /// 詳細設定画面をpushで表示する。
     /// 画面（ViewModel・SwiftUI View・UIHostingController）の生成はscreenProvider（ScreenProviding）へ委譲し、
     /// 変更のたびに呼ばれる各クロージャでFileBrowserViewModelへ書き戻す。
     private func pushAdvancedSettings() {
         let advancedSettingsViewController = screenProvider.makeViewController(.fileBrowserAdvancedSettings(
             isRatingEnabled: viewModel.isRatingEnabled,
+            isRatingOnSaveEnabled: viewModel.isRatingOnSaveEnabled,
             pipAutoAdvanceIntervalSeconds: viewModel.pipAutoAdvanceIntervalSeconds,
             buttonAutoAdvanceIntervalMilliseconds: viewModel.buttonAutoAdvanceIntervalMilliseconds,
             overlayButtonSize: viewModel.overlayButtonSize,
@@ -266,6 +281,9 @@ public final class FileBrowserViewController: UIViewController {
                 updateNavigationBarItems()
                 applySnapshot(reconfiguringAllItems: true)
                 refreshSettingsMenu()
+            },
+            onRatingOnSaveEnabledChange: { [weak self] isEnabled in
+                self?.viewModel.isRatingOnSaveEnabled = isEnabled
             },
             onPipAutoAdvanceIntervalSecondsChange: { [weak self] seconds in
                 self?.viewModel.pipAutoAdvanceIntervalSeconds = seconds
@@ -279,13 +297,13 @@ public final class FileBrowserViewController: UIViewController {
             onClearCacheRequested: { [weak self] in
                 guard let self else {
                     let defaults = UserDefaultsSettings.default()
-                    return (defaults.isRatingEnabled, defaults.pipAutoAdvanceIntervalSeconds, defaults.buttonAutoAdvanceIntervalMilliseconds, defaults.overlayButtonSize)
+                    return (defaults.isRatingEnabled, defaults.isRatingOnSaveEnabled, defaults.pipAutoAdvanceIntervalSeconds, defaults.buttonAutoAdvanceIntervalMilliseconds, defaults.overlayButtonSize)
                 }
                 viewModel.resetToDefaults()
                 updateNavigationBarItems()
                 applySnapshot(reconfiguringAllItems: true)
                 refreshSettingsMenu()
-                return (viewModel.isRatingEnabled, viewModel.pipAutoAdvanceIntervalSeconds, viewModel.buttonAutoAdvanceIntervalMilliseconds, viewModel.overlayButtonSize)
+                return (viewModel.isRatingEnabled, viewModel.isRatingOnSaveEnabled, viewModel.pipAutoAdvanceIntervalSeconds, viewModel.buttonAutoAdvanceIntervalMilliseconds, viewModel.overlayButtonSize)
             }
         ))
         navigationController?.pushViewController(advancedSettingsViewController, animated: true)

@@ -29,6 +29,11 @@ final class AppContainer {
         modelContainer: ColorLabelStore.makeDefaultModelContainer()
     )
 
+    /// セッションをまたいで保存時キーワード用の期間を保持するため、AppContainerが所有する
+    private let keywordPeriodStore: any KeywordPeriodStoreProtocol = KeywordPeriodStore(
+        modelContainer: KeywordPeriodStore.makeDefaultModelContainer()
+    )
+
     /// FileBrowserとPhotoViewerの保存設定を同一の値で参照させるため、AppContainerが所有する
     private let settingsStore: any UserDefaultsSettingsStoreProtocol<UserDefaultsSettings> = UserDefaultsSettingsStore(
         defaultValue: .default(),
@@ -63,6 +68,7 @@ final class AppContainer {
         savedDateStore: savedDateStore,
         ratingStore: ratingStore,
         colorLabelStore: colorLabelStore,
+        keywordPeriodStore: keywordPeriodStore,
         settingsStore: settingsStore,
         photoCollectionStore: photoCollectionStore
     )

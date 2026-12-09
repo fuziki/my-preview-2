@@ -1,7 +1,7 @@
 import Core
 
 /// UserDefaultsSettingsStoreProtocolのテスト用モック（インメモリ、UserDefaultsには一切触れない）
-public final class MockUserDefaultsSettingsStore: UserDefaultsSettingsStoreProtocol {
+public final class MockUserDefaultsSettingsStore: @MainActor UserDefaultsSettingsStoreProtocol {
     private var storage: [PartialKeyPath<UserDefaultsSettings>: Any] = [:]
     private let fallback = UserDefaultsSettings.default()
     public private(set) var removeAllCallCount = 0

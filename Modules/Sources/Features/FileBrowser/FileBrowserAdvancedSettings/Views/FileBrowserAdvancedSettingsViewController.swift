@@ -12,21 +12,25 @@ public final class FileBrowserAdvancedSettingsViewController: UIHostingControlle
 
     public init(
         isRatingEnabled: Bool,
+        isRatingOnSaveEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
         buttonAutoAdvanceIntervalMilliseconds: Int,
         overlayButtonSize: PhotoViewerOverlayButtonSize,
         onRatingEnabledChange: @escaping (Bool) -> Void,
+        onRatingOnSaveEnabledChange: @escaping (Bool) -> Void,
         onPipAutoAdvanceIntervalSecondsChange: @escaping (Int) -> Void,
         onButtonAutoAdvanceIntervalMillisecondsChange: @escaping (Int) -> Void,
         onOverlayButtonSizeChange: @escaping (PhotoViewerOverlayButtonSize) -> Void,
-        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
+        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, isRatingOnSaveEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     ) {
         let viewModel = FileBrowserAdvancedSettingsViewModel(
             isRatingEnabled: isRatingEnabled,
+            isRatingOnSaveEnabled: isRatingOnSaveEnabled,
             pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,
             buttonAutoAdvanceIntervalMilliseconds: buttonAutoAdvanceIntervalMilliseconds,
             overlayButtonSize: overlayButtonSize,
             onRatingEnabledChange: onRatingEnabledChange,
+            onRatingOnSaveEnabledChange: onRatingOnSaveEnabledChange,
             onPipAutoAdvanceIntervalSecondsChange: onPipAutoAdvanceIntervalSecondsChange,
             onButtonAutoAdvanceIntervalMillisecondsChange: onButtonAutoAdvanceIntervalMillisecondsChange,
             onOverlayButtonSizeChange: onOverlayButtonSizeChange,

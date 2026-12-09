@@ -54,6 +54,12 @@ final class FileBrowserViewModel {
         }
     }
 
+    /// 保存時に星をレーティングとして付与するか（iOS 27以降）。変更時にUserDefaultsへ自動保存される。
+    /// 実際の付与は保存時にPhotoLibraryServiceが設定を読んで行う
+    var isRatingOnSaveEnabled: Bool {
+        didSet { settings.isRatingOnSaveEnabled = isRatingOnSaveEnabled }
+    }
+
     /// レーティングフィルター（nilはフィルターなし）。変更時にUserDefaultsへ自動保存し、セクションを再構築する
     var ratingFilter: RatingFilter? {
         didSet {
@@ -269,6 +275,7 @@ final class FileBrowserViewModel {
         self.sortOrder = settings.sortOrder
         self.gridColumnCount = Self.clamped(settings.gridColumnCount)
         self.isRatingEnabled = settings.isRatingEnabled
+        self.isRatingOnSaveEnabled = settings.isRatingOnSaveEnabled
         self.ratingFilter = settings.ratingFilter
         self.colorLabelFilter = settings.colorLabelFilter
         self.savedFilter = settings.savedFilter
@@ -299,6 +306,7 @@ final class FileBrowserViewModel {
         sortOrder = settings.sortOrder
         gridColumnCount = Self.clamped(settings.gridColumnCount)
         isRatingEnabled = settings.isRatingEnabled
+        isRatingOnSaveEnabled = settings.isRatingOnSaveEnabled
         ratingFilter = settings.ratingFilter
         colorLabelFilter = settings.colorLabelFilter
         savedFilter = settings.savedFilter
