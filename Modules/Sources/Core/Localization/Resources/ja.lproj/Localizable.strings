@@ -41,6 +41,11 @@
 "file_browser.pip_auto_advance_interval_value" = "%d秒";
 "file_browser.button_auto_advance_interval" = "長押し連続送り間隔";
 "file_browser.button_auto_advance_interval_value" = "%dミリ秒";
+"file_browser.overlay_button_size" = "ボタンサイズ";
+"file_browser.overlay_button_size_footer" = "フォトビューアの評価バーとPiP・回転ボタンの大きさです。次に開く写真から反映されます。";
+"file_browser.overlay_button_size_small" = "小";
+"file_browser.overlay_button_size_medium" = "中";
+"file_browser.overlay_button_size_large" = "大";
 "file_browser.advanced_settings" = "詳細設定";
 "file_browser.save_all" = "全て保存";
 "file_browser.bulk_save_title" = "写真を保存中";

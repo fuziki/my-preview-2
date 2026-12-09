@@ -102,6 +102,11 @@ final class FileBrowserViewModel {
         didSet { settings.buttonAutoAdvanceIntervalMilliseconds = buttonAutoAdvanceIntervalMilliseconds }
     }
 
+    /// フォトビューアのレーティングバー・PiP+回転バーのボタンサイズ。変更時にUserDefaultsへ自動保存される
+    var overlayButtonSize: PhotoViewerOverlayButtonSize {
+        didSet { settings.overlayButtonSize = overlayButtonSize }
+    }
+
     /// 現在のディレクトリで最後に閲覧したファイル名（ディレクトリパスごとに永続化されたものから引く）
     private var lastViewedFileName: String? {
         guard let directoryPath = rootURL?.path else { return nil }
@@ -270,6 +275,7 @@ final class FileBrowserViewModel {
         self.captureDateFilter = settings.captureDateFilter
         self.pipAutoAdvanceIntervalSeconds = settings.pipAutoAdvanceIntervalSeconds
         self.buttonAutoAdvanceIntervalMilliseconds = settings.buttonAutoAdvanceIntervalMilliseconds
+        self.overlayButtonSize = settings.overlayButtonSize
     }
 
     // MARK: - アクション
@@ -299,6 +305,7 @@ final class FileBrowserViewModel {
         captureDateFilter = settings.captureDateFilter
         pipAutoAdvanceIntervalSeconds = settings.pipAutoAdvanceIntervalSeconds
         buttonAutoAdvanceIntervalMilliseconds = settings.buttonAutoAdvanceIntervalMilliseconds
+        overlayButtonSize = settings.overlayButtonSize
         lastViewedItemID = nil
         ratingsByURL = [:]
         labelsByURL = [:]

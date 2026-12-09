@@ -757,6 +757,20 @@ struct PhotoViewerViewModelTests {
         #expect(viewModel.isOverlayVisible == initial)
     }
 
+    // MARK: - overlayButtonSize
+
+    @Test
+    func overlayButtonSize_isSmall_whenUnset() {
+        #expect(viewModel.overlayButtonSize == .small)
+    }
+
+    @Test
+    func overlayButtonSize_reflectsSettings_atInit() {
+        settings.overlayButtonSize = .large
+        let viewModel = makeViewModel(initialURL: URL(fileURLWithPath: "/tmp/photo1.jpg"))
+        #expect(viewModel.overlayButtonSize == .large)
+    }
+
     // MARK: - cycleOrientationLock
 
     @Test

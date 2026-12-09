@@ -15,7 +15,8 @@ public final class RatingLabelBarView: UIView {
     /// PhotoColorLabel.allCases と同順のカラーボタン
     private var colorButtons: [UIButton] = []
 
-    private let glassBackdrop = GlassBackdropView(cornerRadius: 16)
+    private let size: PhotoViewerOverlayButtonSize
+    private let glassBackdrop: GlassBackdropView
 
     private let stackView: UIStackView = {
         let stack = UIStackView()
@@ -36,7 +37,9 @@ public final class RatingLabelBarView: UIView {
 
     // MARK: - 初期化
 
-    public init() {
+    public init(size: PhotoViewerOverlayButtonSize) {
+        self.size = size
+        glassBackdrop = GlassBackdropView(cornerRadius: size.cornerRadius)
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         setupViews()
@@ -54,10 +57,12 @@ public final class RatingLabelBarView: UIView {
         addSubview(glassBackdrop)
         glassBackdrop.contentView.addSubview(stackView)
 
-        // ボタン幅24ptに収まるよう、シンボルのpointSizeは実際の描画幅より小さめに指定する
-        let iconConfig = UIImage.SymbolConfiguration(pointSize: 12)
+        // ボタン幅に収まるよう、シンボルのpointSizeは実際の描画幅より小さめに指定する
+        let iconConfig = UIImage.SymbolConfiguration(pointSize: size.iconPointSize)
+        let buttonWidth = size.ratingButtonWidth
+        let buttonHeight = size.barHeight
 
-        // 星ボタン（1〜5）: 24×32、アイコン12pt（幅24ptに収まるサイズ）
+        // 星ボタン（1〜5）: サイズ設定に応じた幅×高さ
         for position in 1...5 {
             var config = UIButton.Configuration.borderless()
             config.image = UIImage(systemName: "star")
@@ -68,8 +73,8 @@ public final class RatingLabelBarView: UIView {
             button.tag = position
             button.addTarget(self, action: #selector(starTapped(_:)), for: .touchUpInside)
             NSLayoutConstraint.activate([
-                button.widthAnchor.constraint(equalToConstant: 24),
-                button.heightAnchor.constraint(equalToConstant: 32),
+                button.widthAnchor.constraint(equalToConstant: buttonWidth),
+                button.heightAnchor.constraint(equalToConstant: buttonHeight),
             ])
             starButtons.append(button)
             stackView.addArrangedSubview(button)
@@ -80,15 +85,15 @@ public final class RatingLabelBarView: UIView {
         separatorContainer.addSubview(separatorView)
         NSLayoutConstraint.activate([
             separatorContainer.widthAnchor.constraint(equalToConstant: 9),
-            separatorContainer.heightAnchor.constraint(equalToConstant: 32),
+            separatorContainer.heightAnchor.constraint(equalToConstant: buttonHeight),
             separatorView.centerXAnchor.constraint(equalTo: separatorContainer.centerXAnchor),
             separatorView.centerYAnchor.constraint(equalTo: separatorContainer.centerYAnchor),
             separatorView.widthAnchor.constraint(equalToConstant: 1),
-            separatorView.heightAnchor.constraint(equalToConstant: 16),
+            separatorView.heightAnchor.constraint(equalToConstant: buttonHeight / 2),
         ])
         stackView.addArrangedSubview(separatorContainer)
 
-        // カラーラベルボタン（6色）: 24×32、アイコン12pt（幅24ptに収まるサイズ）
+        // カラーラベルボタン（6色）: 星ボタンと同じ寸法
         for (index, label) in PhotoColorLabel.allCases.enumerated() {
             var config = UIButton.Configuration.borderless()
             config.image = UIImage(systemName: "circle.fill")
@@ -99,8 +104,8 @@ public final class RatingLabelBarView: UIView {
             button.tag = index
             button.addTarget(self, action: #selector(colorTapped(_:)), for: .touchUpInside)
             NSLayoutConstraint.activate([
-                button.widthAnchor.constraint(equalToConstant: 24),
-                button.heightAnchor.constraint(equalToConstant: 32),
+                button.widthAnchor.constraint(equalToConstant: buttonWidth),
+                button.heightAnchor.constraint(equalToConstant: buttonHeight),
             ])
             colorButtons.append(button)
             stackView.addArrangedSubview(button)
@@ -111,7 +116,7 @@ public final class RatingLabelBarView: UIView {
             glassBackdrop.leadingAnchor.constraint(equalTo: leadingAnchor),
             glassBackdrop.trailingAnchor.constraint(equalTo: trailingAnchor),
             glassBackdrop.bottomAnchor.constraint(equalTo: bottomAnchor),
-            heightAnchor.constraint(equalToConstant: 32),
+            heightAnchor.constraint(equalToConstant: buttonHeight),
 
             stackView.centerYAnchor.constraint(equalTo: glassBackdrop.contentView.centerYAnchor),
             stackView.leadingAnchor.constraint(equalTo: glassBackdrop.contentView.leadingAnchor, constant: 6),

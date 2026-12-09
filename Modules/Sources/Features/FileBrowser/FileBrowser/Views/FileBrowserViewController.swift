@@ -259,6 +259,7 @@ public final class FileBrowserViewController: UIViewController {
             isRatingEnabled: viewModel.isRatingEnabled,
             pipAutoAdvanceIntervalSeconds: viewModel.pipAutoAdvanceIntervalSeconds,
             buttonAutoAdvanceIntervalMilliseconds: viewModel.buttonAutoAdvanceIntervalMilliseconds,
+            overlayButtonSize: viewModel.overlayButtonSize,
             onRatingEnabledChange: { [weak self] isRatingEnabled in
                 guard let self else { return }
                 viewModel.isRatingEnabled = isRatingEnabled
@@ -272,16 +273,19 @@ public final class FileBrowserViewController: UIViewController {
             onButtonAutoAdvanceIntervalMillisecondsChange: { [weak self] milliseconds in
                 self?.viewModel.buttonAutoAdvanceIntervalMilliseconds = milliseconds
             },
+            onOverlayButtonSizeChange: { [weak self] size in
+                self?.viewModel.overlayButtonSize = size
+            },
             onClearCacheRequested: { [weak self] in
                 guard let self else {
                     let defaults = UserDefaultsSettings.default()
-                    return (defaults.isRatingEnabled, defaults.pipAutoAdvanceIntervalSeconds, defaults.buttonAutoAdvanceIntervalMilliseconds)
+                    return (defaults.isRatingEnabled, defaults.pipAutoAdvanceIntervalSeconds, defaults.buttonAutoAdvanceIntervalMilliseconds, defaults.overlayButtonSize)
                 }
                 viewModel.resetToDefaults()
                 updateNavigationBarItems()
                 applySnapshot(reconfiguringAllItems: true)
                 refreshSettingsMenu()
-                return (viewModel.isRatingEnabled, viewModel.pipAutoAdvanceIntervalSeconds, viewModel.buttonAutoAdvanceIntervalMilliseconds)
+                return (viewModel.isRatingEnabled, viewModel.pipAutoAdvanceIntervalSeconds, viewModel.buttonAutoAdvanceIntervalMilliseconds, viewModel.overlayButtonSize)
             }
         ))
         navigationController?.pushViewController(advancedSettingsViewController, animated: true)

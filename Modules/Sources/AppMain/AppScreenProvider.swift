@@ -66,18 +66,22 @@ final class AppScreenProvider: ScreenProviding {
             let isRatingEnabled,
             let pipAutoAdvanceIntervalSeconds,
             let buttonAutoAdvanceIntervalMilliseconds,
+            let overlayButtonSize,
             let onRatingEnabledChange,
             let onPipAutoAdvanceIntervalSecondsChange,
             let onButtonAutoAdvanceIntervalMillisecondsChange,
+            let onOverlayButtonSizeChange,
             let onClearCacheRequested
         ):
             return FileBrowserAdvancedSettingsViewController(
                 isRatingEnabled: isRatingEnabled,
                 pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,
                 buttonAutoAdvanceIntervalMilliseconds: buttonAutoAdvanceIntervalMilliseconds,
+                overlayButtonSize: overlayButtonSize,
                 onRatingEnabledChange: onRatingEnabledChange,
                 onPipAutoAdvanceIntervalSecondsChange: onPipAutoAdvanceIntervalSecondsChange,
                 onButtonAutoAdvanceIntervalMillisecondsChange: onButtonAutoAdvanceIntervalMillisecondsChange,
+                onOverlayButtonSizeChange: onOverlayButtonSizeChange,
                 onClearCacheRequested: onClearCacheRequested
             )
 

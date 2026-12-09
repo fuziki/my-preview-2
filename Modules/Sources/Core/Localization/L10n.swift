@@ -59,6 +59,12 @@ public enum L10n {
             tr("file_browser.button_auto_advance_interval_value", milliseconds)
         }
 
+        public static var overlayButtonSize: String { tr("file_browser.overlay_button_size") }
+        public static var overlayButtonSizeFooter: String { tr("file_browser.overlay_button_size_footer") }
+        public static var overlayButtonSizeSmall: String { tr("file_browser.overlay_button_size_small") }
+        public static var overlayButtonSizeMedium: String { tr("file_browser.overlay_button_size_medium") }
+        public static var overlayButtonSizeLarge: String { tr("file_browser.overlay_button_size_large") }
+
         public static var advancedSettings: String { tr("file_browser.advanced_settings") }
         public static var saveAll: String { tr("file_browser.save_all") }
         public static var bulkSaveTitle: String { tr("file_browser.bulk_save_title") }

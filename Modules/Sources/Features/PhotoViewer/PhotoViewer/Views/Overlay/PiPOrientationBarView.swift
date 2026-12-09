@@ -1,13 +1,16 @@
+import Core
 import UIKit
 
 /// PiP開始ボタンと画面回転ボタンを1つの座布団にまとめた横長カプセル。
-/// 高さ・アイコン構成はRatingLabelBarViewに合わせつつ、ボタンは32×32の正方形にしている。
+/// 高さ・アイコン構成はRatingLabelBarViewに合わせつつ、ボタンは高さと同じ辺の正方形にしている
+/// （小サイズなら32×32）。
 final class PiPOrientationBarView: UIView {
 
     let pipButton: UIButton
     let orientationButton: UIButton
 
-    private let glassBackdrop = GlassBackdropView(cornerRadius: 16)
+    private let size: PhotoViewerOverlayButtonSize
+    private let glassBackdrop: GlassBackdropView
 
     private let stackView: UIStackView = {
         let stack = UIStackView()
@@ -20,9 +23,11 @@ final class PiPOrientationBarView: UIView {
 
     // MARK: - 初期化
 
-    init(pipSystemImageName: String, orientationSystemImageName: String) {
+    init(size: PhotoViewerOverlayButtonSize, pipSystemImageName: String, orientationSystemImageName: String) {
+        self.size = size
+        glassBackdrop = GlassBackdropView(cornerRadius: size.cornerRadius)
         // シンボルのpointSizeは実際の描画幅より小さめに指定する（RatingLabelBarViewと同様）
-        let iconConfig = UIImage.SymbolConfiguration(pointSize: 12)
+        let iconConfig = UIImage.SymbolConfiguration(pointSize: size.iconPointSize)
 
         var pipConfig = UIButton.Configuration.borderless()
         pipConfig.image = UIImage(systemName: pipSystemImageName)
@@ -53,16 +58,17 @@ final class PiPOrientationBarView: UIView {
         addSubview(glassBackdrop)
         glassBackdrop.contentView.addSubview(stackView)
 
-        // ボタン: 32×32の正方形
+        // ボタン: サイズ設定に応じた正方形
+        let side = size.squareButtonSide
         NSLayoutConstraint.activate([
-            pipButton.widthAnchor.constraint(equalToConstant: 32),
-            pipButton.heightAnchor.constraint(equalToConstant: 32),
+            pipButton.widthAnchor.constraint(equalToConstant: side),
+            pipButton.heightAnchor.constraint(equalToConstant: side),
         ])
         stackView.addArrangedSubview(pipButton)
 
         NSLayoutConstraint.activate([
-            orientationButton.widthAnchor.constraint(equalToConstant: 32),
-            orientationButton.heightAnchor.constraint(equalToConstant: 32),
+            orientationButton.widthAnchor.constraint(equalToConstant: side),
+            orientationButton.heightAnchor.constraint(equalToConstant: side),
         ])
         stackView.addArrangedSubview(orientationButton)
 
@@ -71,7 +77,7 @@ final class PiPOrientationBarView: UIView {
             glassBackdrop.leadingAnchor.constraint(equalTo: leadingAnchor),
             glassBackdrop.trailingAnchor.constraint(equalTo: trailingAnchor),
             glassBackdrop.bottomAnchor.constraint(equalTo: bottomAnchor),
-            heightAnchor.constraint(equalToConstant: 32),
+            heightAnchor.constraint(equalToConstant: side),
 
             stackView.centerYAnchor.constraint(equalTo: glassBackdrop.contentView.centerYAnchor),
             stackView.leadingAnchor.constraint(equalTo: glassBackdrop.contentView.leadingAnchor, constant: 6),

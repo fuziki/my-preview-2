@@ -75,14 +75,12 @@ public final class PhotoViewerViewController: UIViewController {
         return GlassButtonView(button: button, cornerRadius: 22)
     }()
 
-    private let ratingLabelBarView = RatingLabelBarView()
+    // サイズ設定はViewModel生成後でないと分からないため、init内で生成する
+    private let ratingLabelBarView: RatingLabelBarView
 
     /// PiP開始ボタン + 画面回転ボタンをまとめた座布団。評価機能有効時は星+カラーラベルの座布団の右隣に、
     /// 無効時は座布団があった位置の右端（保存ボタン基準）に配置する
-    private let pipOrientationBarView = PiPOrientationBarView(
-        pipSystemImageName: "pip.enter",
-        orientationSystemImageName: "arrow.triangle.2.circlepath"
-    )
+    private let pipOrientationBarView: PiPOrientationBarView
     private lazy var pipController = ImagePiPController(containerView: view)
 
     private let lastSavedDateLabel: UILabel = {
@@ -113,8 +111,15 @@ public final class PhotoViewerViewController: UIViewController {
     private let imageLoader: any ImageLoaderServiceProtocol
 
     public init(input: PhotoViewerInput, dependencies: PhotoViewerDependencies) {
-        viewModel = PhotoViewerViewModel(input: input, dependencies: dependencies)
+        let viewModel = PhotoViewerViewModel(input: input, dependencies: dependencies)
+        self.viewModel = viewModel
         imageLoader = dependencies.imageLoader
+        ratingLabelBarView = RatingLabelBarView(size: viewModel.overlayButtonSize)
+        pipOrientationBarView = PiPOrientationBarView(
+            size: viewModel.overlayButtonSize,
+            pipSystemImageName: "pip.enter",
+            orientationSystemImageName: "arrow.triangle.2.circlepath"
+        )
         super.init(nibName: nil, bundle: nil)
     }
 

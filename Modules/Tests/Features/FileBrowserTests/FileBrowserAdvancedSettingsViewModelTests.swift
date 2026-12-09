@@ -9,20 +9,24 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         isRatingEnabled: Bool = true,
         pipAutoAdvanceIntervalSeconds: Int = 5,
         buttonAutoAdvanceIntervalMilliseconds: Int = 120,
+        overlayButtonSize: PhotoViewerOverlayButtonSize = .small,
         onRatingEnabledChange: @escaping (Bool) -> Void = { _ in },
         onPipAutoAdvanceIntervalSecondsChange: @escaping (Int) -> Void = { _ in },
         onButtonAutoAdvanceIntervalMillisecondsChange: @escaping (Int) -> Void = { _ in },
-        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int) = {
-            (isRatingEnabled: true, pipAutoAdvanceIntervalSeconds: 5, buttonAutoAdvanceIntervalMilliseconds: 120)
+        onOverlayButtonSizeChange: @escaping (PhotoViewerOverlayButtonSize) -> Void = { _ in },
+        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize) = {
+            (isRatingEnabled: true, pipAutoAdvanceIntervalSeconds: 5, buttonAutoAdvanceIntervalMilliseconds: 120, overlayButtonSize: .small)
         }
     ) -> FileBrowserAdvancedSettingsViewModel {
         FileBrowserAdvancedSettingsViewModel(
             isRatingEnabled: isRatingEnabled,
             pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,
             buttonAutoAdvanceIntervalMilliseconds: buttonAutoAdvanceIntervalMilliseconds,
+            overlayButtonSize: overlayButtonSize,
             onRatingEnabledChange: onRatingEnabledChange,
             onPipAutoAdvanceIntervalSecondsChange: onPipAutoAdvanceIntervalSecondsChange,
             onButtonAutoAdvanceIntervalMillisecondsChange: onButtonAutoAdvanceIntervalMillisecondsChange,
+            onOverlayButtonSizeChange: onOverlayButtonSizeChange,
             onClearCacheRequested: onClearCacheRequested
         )
     }
@@ -32,12 +36,14 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         let viewModel = makeViewModel(
             isRatingEnabled: true,
             pipAutoAdvanceIntervalSeconds: 7,
-            buttonAutoAdvanceIntervalMilliseconds: 200
+            buttonAutoAdvanceIntervalMilliseconds: 200,
+            overlayButtonSize: .large
         )
 
         #expect(viewModel.isRatingEnabled == true)
         #expect(viewModel.pipAutoAdvanceIntervalSeconds == 7)
         #expect(viewModel.buttonAutoAdvanceIntervalMilliseconds == 200)
+        #expect(viewModel.overlayButtonSize == .large)
     }
 
     @Test
@@ -92,8 +98,9 @@ struct FileBrowserAdvancedSettingsViewModelTests {
             isRatingEnabled: false,
             pipAutoAdvanceIntervalSeconds: 20,
             buttonAutoAdvanceIntervalMilliseconds: 400,
+            overlayButtonSize: .large,
             onClearCacheRequested: {
-                (isRatingEnabled: true, pipAutoAdvanceIntervalSeconds: 3, buttonAutoAdvanceIntervalMilliseconds: 90)
+                (isRatingEnabled: true, pipAutoAdvanceIntervalSeconds: 3, buttonAutoAdvanceIntervalMilliseconds: 90, overlayButtonSize: .small)
             }
         )
 
@@ -102,6 +109,7 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         #expect(viewModel.isRatingEnabled == true)
         #expect(viewModel.pipAutoAdvanceIntervalSeconds == 3)
         #expect(viewModel.buttonAutoAdvanceIntervalMilliseconds == 90)
+        #expect(viewModel.overlayButtonSize == .small)
     }
 
     @Test
@@ -109,15 +117,18 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         var ratingChanges: [Bool] = []
         var intervalChanges: [Int] = []
         var buttonIntervalChanges: [Int] = []
+        var sizeChanges: [PhotoViewerOverlayButtonSize] = []
         let viewModel = makeViewModel(
             isRatingEnabled: false,
             pipAutoAdvanceIntervalSeconds: 20,
             buttonAutoAdvanceIntervalMilliseconds: 400,
+            overlayButtonSize: .large,
             onRatingEnabledChange: { ratingChanges.append($0) },
             onPipAutoAdvanceIntervalSecondsChange: { intervalChanges.append($0) },
             onButtonAutoAdvanceIntervalMillisecondsChange: { buttonIntervalChanges.append($0) },
+            onOverlayButtonSizeChange: { sizeChanges.append($0) },
             onClearCacheRequested: {
-                (isRatingEnabled: true, pipAutoAdvanceIntervalSeconds: 3, buttonAutoAdvanceIntervalMilliseconds: 90)
+                (isRatingEnabled: true, pipAutoAdvanceIntervalSeconds: 3, buttonAutoAdvanceIntervalMilliseconds: 90, overlayButtonSize: .small)
             }
         )
 
@@ -126,5 +137,16 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         #expect(ratingChanges == [true])
         #expect(intervalChanges == [3])
         #expect(buttonIntervalChanges == [90])
+        #expect(sizeChanges == [.small])
+    }
+
+    @Test
+    func setOverlayButtonSize_notifiesOnOverlayButtonSizeChange() {
+        var changedValues: [PhotoViewerOverlayButtonSize] = []
+        let viewModel = makeViewModel(onOverlayButtonSizeChange: { changedValues.append($0) })
+
+        viewModel.overlayButtonSize = .medium
+
+        #expect(changedValues == [.medium])
     }
 }

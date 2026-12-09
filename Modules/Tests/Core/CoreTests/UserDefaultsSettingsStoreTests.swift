@@ -67,6 +67,7 @@ struct UserDefaultsSettingsStoreTests {
     func lastViewedEntries_defaultsToEmpty_whenUnset() {
         let store = makeStore(defaults: makeDefaults())
         #expect(store.lastViewedEntries.isEmpty)
+        #expect(store.overlayButtonSize == .small)
     }
 
     // MARK: - 永続化ラウンドトリップ
@@ -120,6 +121,30 @@ struct UserDefaultsSettingsStoreTests {
         #expect(makeStore(defaults: defaults).captureDateFilter == filter)
     }
 
+    @Test
+    func overlayButtonSize_defaultsToSmall_whenUnset() {
+        #expect(makeStore(defaults: makeDefaults()).overlayButtonSize == .small)
+    }
+
+    @Test
+    func overlayButtonSize_persistsAcrossInstances() {
+        let defaults = makeDefaults()
+        makeStore(defaults: defaults).overlayButtonSize = .large
+        #expect(makeStore(defaults: defaults).overlayButtonSize == .large)
+    }
+
+    @Test
+    func overlayButtonSize_dimensionsGrowWithSize() {
+        let small = PhotoViewerOverlayButtonSize.small
+        // 小は従来の寸法（星24×32・PiP/回転32×32・アイコン12pt）のまま
+        #expect(small.ratingButtonWidth == 24)
+        #expect(small.barHeight == 32)
+        #expect(small.squareButtonSide == 32)
+        #expect(small.iconPointSize == 12)
+        #expect(PhotoViewerOverlayButtonSize.medium.barHeight > small.barHeight)
+        #expect(PhotoViewerOverlayButtonSize.large.barHeight > PhotoViewerOverlayButtonSize.medium.barHeight)
+    }
+
     // MARK: - removeAll
 
     @Test
@@ -134,6 +159,7 @@ struct UserDefaultsSettingsStoreTests {
         store.savedFilter = .savedOnly
         store.captureDateFilter = CaptureDateFilter(start: Date(), end: nil)
         store.lastViewedEntries = [DirectoryLastViewedEntry(directoryPath: "/tmp", fileName: "a.jpg")]
+        store.overlayButtonSize = .large
 
         store.removeAll()
 

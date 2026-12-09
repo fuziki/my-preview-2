@@ -429,6 +429,20 @@ struct FileBrowserViewModelTests {
     }
 
     @Test
+    func overlayButtonSize_defaultsToSmall_andPersistsToSettings() {
+        #expect(viewModel.overlayButtonSize == .small)
+        viewModel.overlayButtonSize = .large
+        #expect(settings.overlayButtonSize == .large)
+    }
+
+    @Test
+    func resetToDefaults_restoresOverlayButtonSizeToSmall() {
+        viewModel.overlayButtonSize = .large
+        viewModel.resetToDefaults()
+        #expect(viewModel.overlayButtonSize == .small)
+    }
+
+    @Test
     func resetToDefaults_reenablesRatingAndClearsFilter() {
         viewModel.isRatingEnabled = false
         viewModel.ratingFilter = RatingFilter(stars: 3, comparison: .atLeast)

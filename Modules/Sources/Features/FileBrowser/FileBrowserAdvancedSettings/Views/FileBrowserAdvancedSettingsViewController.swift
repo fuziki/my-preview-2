@@ -1,5 +1,6 @@
 import UIKit
 import SwiftUI
+import Core
 import Localization
 
 // MARK: - FileBrowserAdvancedSettingsViewController
@@ -13,18 +14,22 @@ public final class FileBrowserAdvancedSettingsViewController: UIHostingControlle
         isRatingEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
         buttonAutoAdvanceIntervalMilliseconds: Int,
+        overlayButtonSize: PhotoViewerOverlayButtonSize,
         onRatingEnabledChange: @escaping (Bool) -> Void,
         onPipAutoAdvanceIntervalSecondsChange: @escaping (Int) -> Void,
         onButtonAutoAdvanceIntervalMillisecondsChange: @escaping (Int) -> Void,
-        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int)
+        onOverlayButtonSizeChange: @escaping (PhotoViewerOverlayButtonSize) -> Void,
+        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     ) {
         let viewModel = FileBrowserAdvancedSettingsViewModel(
             isRatingEnabled: isRatingEnabled,
             pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,
             buttonAutoAdvanceIntervalMilliseconds: buttonAutoAdvanceIntervalMilliseconds,
+            overlayButtonSize: overlayButtonSize,
             onRatingEnabledChange: onRatingEnabledChange,
             onPipAutoAdvanceIntervalSecondsChange: onPipAutoAdvanceIntervalSecondsChange,
             onButtonAutoAdvanceIntervalMillisecondsChange: onButtonAutoAdvanceIntervalMillisecondsChange,
+            onOverlayButtonSizeChange: onOverlayButtonSizeChange,
             onClearCacheRequested: onClearCacheRequested
         )
         super.init(rootView: FileBrowserAdvancedSettingsView(viewModel: viewModel))

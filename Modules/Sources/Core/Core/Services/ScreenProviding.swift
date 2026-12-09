@@ -27,10 +27,12 @@ public enum ScreenType {
         isRatingEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
         buttonAutoAdvanceIntervalMilliseconds: Int,
+        overlayButtonSize: PhotoViewerOverlayButtonSize,
         onRatingEnabledChange: (Bool) -> Void,
         onPipAutoAdvanceIntervalSecondsChange: (Int) -> Void,
         onButtonAutoAdvanceIntervalMillisecondsChange: (Int) -> Void,
-        onClearCacheRequested: () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int)
+        onOverlayButtonSizeChange: (PhotoViewerOverlayButtonSize) -> Void,
+        onClearCacheRequested: () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     )
 
     /// 「全て保存」の進捗オーバーレイ。onURLSaved は1枚保存完了ごとに保存先 URL と日時を通知する。

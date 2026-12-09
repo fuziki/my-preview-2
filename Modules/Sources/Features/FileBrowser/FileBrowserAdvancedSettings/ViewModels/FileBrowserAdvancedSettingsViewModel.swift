@@ -29,26 +29,35 @@ final class FileBrowserAdvancedSettingsViewModel {
         didSet { onButtonAutoAdvanceIntervalMillisecondsChange(buttonAutoAdvanceIntervalMilliseconds) }
     }
 
+    var overlayButtonSize: PhotoViewerOverlayButtonSize {
+        didSet { onOverlayButtonSizeChange(overlayButtonSize) }
+    }
+
     private let onRatingEnabledChange: (Bool) -> Void
     private let onPipAutoAdvanceIntervalSecondsChange: (Int) -> Void
     private let onButtonAutoAdvanceIntervalMillisecondsChange: (Int) -> Void
-    private let onClearCacheRequested: () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int)
+    private let onOverlayButtonSizeChange: (PhotoViewerOverlayButtonSize) -> Void
+    private let onClearCacheRequested: () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
 
     init(
         isRatingEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
         buttonAutoAdvanceIntervalMilliseconds: Int,
+        overlayButtonSize: PhotoViewerOverlayButtonSize,
         onRatingEnabledChange: @escaping (Bool) -> Void,
         onPipAutoAdvanceIntervalSecondsChange: @escaping (Int) -> Void,
         onButtonAutoAdvanceIntervalMillisecondsChange: @escaping (Int) -> Void,
-        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int)
+        onOverlayButtonSizeChange: @escaping (PhotoViewerOverlayButtonSize) -> Void,
+        onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     ) {
         self.isRatingEnabled = isRatingEnabled
         self.pipAutoAdvanceIntervalSeconds = pipAutoAdvanceIntervalSeconds
         self.buttonAutoAdvanceIntervalMilliseconds = buttonAutoAdvanceIntervalMilliseconds
+        self.overlayButtonSize = overlayButtonSize
         self.onRatingEnabledChange = onRatingEnabledChange
         self.onPipAutoAdvanceIntervalSecondsChange = onPipAutoAdvanceIntervalSecondsChange
         self.onButtonAutoAdvanceIntervalMillisecondsChange = onButtonAutoAdvanceIntervalMillisecondsChange
+        self.onOverlayButtonSizeChange = onOverlayButtonSizeChange
         self.onClearCacheRequested = onClearCacheRequested
     }
 
@@ -58,5 +67,6 @@ final class FileBrowserAdvancedSettingsViewModel {
         isRatingEnabled = defaults.isRatingEnabled
         pipAutoAdvanceIntervalSeconds = defaults.pipAutoAdvanceIntervalSeconds
         buttonAutoAdvanceIntervalMilliseconds = defaults.buttonAutoAdvanceIntervalMilliseconds
+        overlayButtonSize = defaults.overlayButtonSize
     }
 }

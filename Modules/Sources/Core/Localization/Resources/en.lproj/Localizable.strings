@@ -41,6 +41,11 @@
 "file_browser.pip_auto_advance_interval_value" = "%d sec";
 "file_browser.button_auto_advance_interval" = "Long Press Advance Interval";
 "file_browser.button_auto_advance_interval_value" = "%d ms";
+"file_browser.overlay_button_size" = "Button Size";
+"file_browser.overlay_button_size_footer" = "Size of the rating bar and the PiP / rotation buttons in the photo viewer. Applies the next time a photo is opened.";
+"file_browser.overlay_button_size_small" = "Small";
+"file_browser.overlay_button_size_medium" = "Medium";
+"file_browser.overlay_button_size_large" = "Large";
 "file_browser.advanced_settings" = "Advanced Settings";
 "file_browser.save_all" = "Save All";
 "file_browser.bulk_save_title" = "Saving Photos";

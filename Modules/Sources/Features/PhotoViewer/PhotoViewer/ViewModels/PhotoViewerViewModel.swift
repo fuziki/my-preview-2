@@ -30,6 +30,9 @@ public final class PhotoViewerViewModel {
     /// レーティング機能が有効か（星ボタン・カラーラベルの表示可否）
     public let isRatingEnabled: Bool
 
+    /// レーティングバー・PiP+回転バーのボタンサイズ（ビューアを開いた時点の設定値）
+    public let overlayButtonSize: PhotoViewerOverlayButtonSize
+
     // MARK: - 派生状態
 
     /// フィルター済み写真リスト（唯一の真実、SSOT）。FileBrowserが公開し、PhotoViewerがフィルター外れの写真を除去する。
@@ -73,6 +76,7 @@ public final class PhotoViewerViewModel {
         let urls = photoCollectionStore.urls
         currentIndex = urls.firstIndex(of: input.initialURL) ?? 0
         isRatingEnabled = input.isRatingEnabled
+        overlayButtonSize = dependencies.settings.overlayButtonSize
         ratingFilter = input.ratingFilter
         colorLabelFilter = input.colorLabelFilter
         savedFilter = input.savedFilter

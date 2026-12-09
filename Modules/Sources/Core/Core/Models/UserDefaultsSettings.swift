@@ -45,6 +45,48 @@ public enum PhotoViewerOrientationLock: String, Codable {
     }
 }
 
+// MARK: - PhotoViewerOverlayButtonSize
+
+/// フォトビューアのレーティングバー・PiP+回転バーのボタンサイズ。両バーへ一括で適用する
+public enum PhotoViewerOverlayButtonSize: String, Codable, CaseIterable {
+    case small   // 現状の寸法（デフォルト）
+    case medium
+    case large
+
+    /// 星・カラーラベルボタンの幅
+    public var ratingButtonWidth: CGFloat {
+        switch self {
+        case .small: 24
+        case .medium: 27
+        case .large: 30
+        }
+    }
+
+    /// バー全体の高さ。星・カラーラベルボタンの高さ、PiP・回転ボタンの縦横にも使う
+    public var barHeight: CGFloat {
+        switch self {
+        case .small: 32
+        case .medium: 40
+        case .large: 48
+        }
+    }
+
+    /// PiP・回転ボタンの縦横（正方形）
+    public var squareButtonSide: CGFloat { barHeight }
+
+    /// ボタン内アイコンのpointSize。ボタン幅に収まるよう描画幅より小さめに指定する
+    public var iconPointSize: CGFloat {
+        switch self {
+        case .small: 12
+        case .medium: 15
+        case .large: 18
+        }
+    }
+
+    /// バーの角丸半径（カプセル形になるよう高さの半分）
+    public var cornerRadius: CGFloat { barHeight / 2 }
+}
+
 // MARK: - DirectoryLastViewedEntry
 
 /// ディレクトリパスと、そのディレクトリで最後に閲覧したファイル名の組
@@ -99,6 +141,8 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
     public var pipAutoAdvanceIntervalSeconds: Int
     /// 前後ボタン長押し中に自動的に次/前の写真へ進める間隔（ミリ秒）
     public var buttonAutoAdvanceIntervalMilliseconds: Int
+    /// フォトビューアのレーティングバー・PiP+回転バーのボタンサイズ
+    public var overlayButtonSize: PhotoViewerOverlayButtonSize
 
     init(
         viewMode: ViewMode,
@@ -113,7 +157,8 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
         lastViewedEntries: [DirectoryLastViewedEntry],
         orientationLock: PhotoViewerOrientationLock,
         pipAutoAdvanceIntervalSeconds: Int,
-        buttonAutoAdvanceIntervalMilliseconds: Int
+        buttonAutoAdvanceIntervalMilliseconds: Int,
+        overlayButtonSize: PhotoViewerOverlayButtonSize
     ) {
         self.viewMode = viewMode
         self.saveFormat = saveFormat
@@ -128,6 +173,7 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
         self.orientationLock = orientationLock
         self.pipAutoAdvanceIntervalSeconds = pipAutoAdvanceIntervalSeconds
         self.buttonAutoAdvanceIntervalMilliseconds = buttonAutoAdvanceIntervalMilliseconds
+        self.overlayButtonSize = overlayButtonSize
     }
 
     /// デフォルト値の定義箇所はここのみ
@@ -145,7 +191,8 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
             lastViewedEntries: [],
             orientationLock: .followSystem,
             pipAutoAdvanceIntervalSeconds: 5,
-            buttonAutoAdvanceIntervalMilliseconds: 120
+            buttonAutoAdvanceIntervalMilliseconds: 120,
+            overlayButtonSize: .small
         )
     }
 
@@ -166,6 +213,7 @@ public struct UserDefaultsSettings: Codable, UserDefaultsStorableSettings {
             \.orientationLock: "UserDefaultsSettingsStore.orientationLock",
             \.pipAutoAdvanceIntervalSeconds: "UserDefaultsSettingsStore.pipAutoAdvanceIntervalSeconds",
             \.buttonAutoAdvanceIntervalMilliseconds: "UserDefaultsSettingsStore.buttonAutoAdvanceIntervalMilliseconds",
+            \.overlayButtonSize: "UserDefaultsSettingsStore.overlayButtonSize",
         ]
     }
 }
