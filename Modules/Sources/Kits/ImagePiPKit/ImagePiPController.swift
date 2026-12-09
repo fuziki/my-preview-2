@@ -84,35 +84,55 @@ public final class ImagePiPController: NSObject {
         controlTimebase = timebase
     }
 
-    /// PiPを開始する。autoAdvanceIntervalの間隔で、再生中（一時停止されていない間）自動的にonAutoAdvanceTickを呼ぶ
+    /// PiPを開始する。autoAdvanceIntervalの間隔で、再生中（一時停止されていない間）自動的にonAutoAdvanceTickを呼ぶ。
+    /// 初回はaudioセッションのアクティブ化（メインスレッド外で実行）を待ってからPiPコントローラを生成するため、
+    /// 開始は非同期になる
     public func start(image: UIImage, autoAdvanceInterval: TimeInterval) {
         self.autoAdvanceInterval = autoAdvanceInterval
         isPaused = false
-        if pipController == nil {
-            // PiPのバックグラウンド継続にはaudioセッションのアクティブ化が必要（無音でも必須）
-            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
-            try? AVAudioSession.sharedInstance().setActive(true)
-            let contentSource = AVPictureInPictureController.ContentSource(
-                sampleBufferDisplayLayer: displayView.sampleBufferDisplayLayer,
-                playbackDelegate: self
-            )
-            let controller = AVPictureInPictureController(contentSource: contentSource)
-            controller.delegate = self
-            // trueのままだとスキップボタンが常に無効化されるため、明示的にfalseにする
-            controller.requiresLinearPlayback = false
-            pipController = controller
-        }
-        guard let pipController else { return }
         Self.logger.notice("start: isPictureInPictureSupported=\(Self.isSupported)")
-        startPriming(image: image, controller: pipController)
+        startPriming(image: image)
     }
 
+    /// PiPのバックグラウンド継続に必要なaudioセッション（無音でも必須）を設定・アクティブ化する。
+    /// setActive(true)をメインスレッドで呼ぶとUIが固まる恐れがあるという警告が出るため、メインスレッド外で実行する。
+    /// 非同期のactivate APIはiOS 27以降のみのため、iOS 26でも使えるよう同期APIをバックグラウンドで呼ぶ
+    private nonisolated static func activateAudioSession() async {
+        await Task.detached(priority: .userInitiated) {
+            let session = AVAudioSession.sharedInstance()
+            try? session.setCategory(.playback, mode: .moviePlayback)
+            try? session.setActive(true)
+        }.value
+    }
+
+    private func makePiPController() -> AVPictureInPictureController {
+        let contentSource = AVPictureInPictureController.ContentSource(
+            sampleBufferDisplayLayer: displayView.sampleBufferDisplayLayer,
+            playbackDelegate: self
+        )
+        let controller = AVPictureInPictureController(contentSource: contentSource)
+        controller.delegate = self
+        // trueのままだとスキップボタンが常に無効化されるため、明示的にfalseにする
+        controller.requiresLinearPlayback = false
+        return controller
+    }
+
+    /// 初回はaudioセッションのアクティブ化とPiPコントローラの生成を行い、その後
     /// isPictureInPicturePossibleは1枚のenqueueだけでは真にならないことがあるため、
     /// trueになるまで同じ画像を短い間隔で再enqueueし続けてから開始する
-    private func startPriming(image: UIImage, controller: AVPictureInPictureController) {
+    private func startPriming(image: UIImage) {
         primingTask?.cancel()
         primingTask = Task { [weak self] in
             guard let self else { return }
+            if self.pipController == nil {
+                await Self.activateAudioSession()
+                // アクティブ化の待機中にstop()や再度のstart()でキャンセルされた場合はコントローラを作らない
+                guard !Task.isCancelled else { return }
+                if self.pipController == nil {
+                    self.pipController = self.makePiPController()
+                }
+            }
+            guard let controller = self.pipController else { return }
             for attempt in 0..<25 {
                 guard !Task.isCancelled else { return }
                 self.update(image: image)
