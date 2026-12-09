@@ -1,5 +1,5 @@
-import UIKit
 import ImageIO
+import UIKit
 
 public protocol ThumbnailServiceProtocol: Sendable {
     /// キャッシュに存在する場合は同期で返す（フリッカー防止）

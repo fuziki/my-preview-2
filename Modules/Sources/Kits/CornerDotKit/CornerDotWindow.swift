@@ -1,5 +1,5 @@
-import UIKit
 import Observation
+import UIKit
 
 /// 画面右上に青い点を表示し、isActive の値に応じてフェードイン・アウトさせるウィンドウ。
 /// 用途を問わず「アクティブ/非アクティブ」な状態を示すための汎用オーバーレイ。

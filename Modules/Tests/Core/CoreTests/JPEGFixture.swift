@@ -1,6 +1,6 @@
 import Foundation
-import UIKit
 import ImageIO
+import UIKit
 import UniformTypeIdentifiers
 
 /// テストから実際にデコード可能なJPEGファイルを一時ディレクトリへ書き出すためのフィクスチャ生成器。

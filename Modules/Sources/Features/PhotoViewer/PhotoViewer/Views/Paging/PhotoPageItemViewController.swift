@@ -1,5 +1,5 @@
-import UIKit
 import Core
+import UIKit
 
 /// フォトビューアの写真ページングを担う子ViewController。
 /// 内部に横スクロール・ページングの UICollectionView と `UICollectionViewDiffableDataSource` を持つ。

@@ -1,5 +1,5 @@
-import SwiftUI
 import Localization
+import SwiftUI
 
 // MARK: - FileBrowserBulkSaveView
 

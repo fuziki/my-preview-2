@@ -1,7 +1,7 @@
-import UIKit
-import SwiftUI
 import Core
 import Localization
+import SwiftUI
+import UIKit
 
 // MARK: - FileBrowserAdvancedSettingsViewController
 

@@ -1,5 +1,5 @@
-import UIKit
 import Core
+import UIKit
 
 /// ピンチズーム、アスペクトフィット拡縮、中央配置コンテンツインセットを管理するUIScrollViewサブクラス。
 /// バウンズ変更時（例: デバイス回転）に自動でズームを再計算する。

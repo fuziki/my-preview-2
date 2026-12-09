@@ -1,6 +1,6 @@
-import UIKit
-import Observation
 import Core
+import Observation
+import UIKit
 
 @Observable
 public final class PhotoViewerViewModel {

@@ -1,6 +1,6 @@
-import SwiftUI
 import Core
 import Localization
+import SwiftUI
 
 // MARK: - FileBrowserAdvancedSettingsView
 

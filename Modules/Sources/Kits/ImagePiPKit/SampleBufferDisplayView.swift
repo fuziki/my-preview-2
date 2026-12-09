@@ -1,5 +1,5 @@
-import UIKit
 import AVFoundation
+import UIKit
 
 /// AVSampleBufferDisplayLayerをlayerとして持つUIView。
 /// Auto Layoutでサイズを指定すると、レイヤーのframeも自動的に追従する。

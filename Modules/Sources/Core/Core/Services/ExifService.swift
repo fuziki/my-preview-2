@@ -1,5 +1,5 @@
-import ImageIO
 import Foundation
+import ImageIO
 
 public protocol ExifServiceProtocol: Sendable {
     func extractExif(from url: URL) async -> ExifInfo?

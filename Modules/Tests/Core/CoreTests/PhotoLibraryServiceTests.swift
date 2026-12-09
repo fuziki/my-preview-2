@@ -1,5 +1,5 @@
-import Testing
 import Foundation
+import Testing
 @testable import Core
 
 /// save(fileURL:)本体はPHPhotoLibrary依存のためテスト対象外。

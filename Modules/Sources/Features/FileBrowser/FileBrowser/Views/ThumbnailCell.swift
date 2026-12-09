@@ -1,5 +1,5 @@
-import UIKit
 import Core
+import UIKit
 
 public final class ThumbnailCell: UICollectionViewCell {
     private let imageView: UIImageView = {

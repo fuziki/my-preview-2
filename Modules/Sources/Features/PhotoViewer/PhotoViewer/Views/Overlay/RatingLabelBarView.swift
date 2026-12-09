@@ -1,5 +1,5 @@
-import UIKit
 import Core
+import UIKit
 
 /// glass effect のカプセル形座布団の上に、レーティングの星1〜5とカラーラベル6色を
 /// 横並びで載せる入力ビュー。

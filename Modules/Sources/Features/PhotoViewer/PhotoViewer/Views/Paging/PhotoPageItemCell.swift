@@ -1,5 +1,5 @@
-import UIKit
 import Core
+import UIKit
 
 protocol PhotoPageItemCellDelegate: AnyObject {
     func pageItemCellDidTap(_ cell: PhotoPageItemCell)

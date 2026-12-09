@@ -1,5 +1,5 @@
-import Foundation
 import Core
+import Foundation
 
 public struct FileBrowserSection: Sendable {
     public nonisolated struct ID: Hashable, Sendable {

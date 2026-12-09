@@ -1,6 +1,6 @@
-import Testing
 import Foundation
 import ImageIO
+import Testing
 @testable import Core
 
 struct ExifServiceTests {

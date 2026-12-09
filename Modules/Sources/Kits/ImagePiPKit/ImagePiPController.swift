@@ -1,9 +1,9 @@
-import UIKit
-import AVKit
 import AVFoundation
+import AVKit
 import CoreMedia
 import CoreVideo
 import os
+import UIKit
 
 /// 静止画をシステムのPicture in Pictureウィンドウに表示するコントローラ。
 /// AVPictureInPictureController.ContentSource(sampleBufferDisplayLayer:playbackDelegate:)を使い、

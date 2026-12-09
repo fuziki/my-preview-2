@@ -1,5 +1,5 @@
-import UIKit
 import Core
+import UIKit
 #if targetEnvironment(simulator)
 import Mocks
 #endif

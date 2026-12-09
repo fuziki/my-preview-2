@@ -1,6 +1,6 @@
-import UIKit
 import Core
 import Localization
+import UIKit
 
 /// FileBrowserViewControllerの設定メニューのUIMenuElement構築を担当する。
 /// メニュー選択後の画面更新（BarButtonItemのmenu再代入・スナップショット再適用・アラート表示等）は

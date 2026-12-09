@@ -1,6 +1,6 @@
-import Testing
-import Foundation
 import Core
+import Foundation
+import Testing
 
 struct CaptureDateFilterTests {
 

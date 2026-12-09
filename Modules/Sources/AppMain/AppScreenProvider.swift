@@ -1,7 +1,7 @@
-import UIKit
 import Core
 import FileBrowser
 import PhotoViewer
+import UIKit
 
 /// ScreenProvidingの実体。ScreenTypeに対応するViewControllerを生成する。
 /// AppContainerが所有するサービス・ストアをコンストラクタ注入で受け取り、各画面の依存を組み立てる。

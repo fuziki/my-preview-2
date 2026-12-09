@@ -1,7 +1,7 @@
-import UIKit
 import Core
-import Localization
 import ImagePiPKit
+import Localization
+import UIKit
 
 public final class PhotoViewerViewController: UIViewController {
 

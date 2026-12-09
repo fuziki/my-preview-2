@@ -1,7 +1,7 @@
-import UIKit
 import Core
-import ToastKit
 import CornerDotKit
+import ToastKit
+import UIKit
 
 /// アプリのウィンドウを生成して返す。SceneDelegateから呼び出す。
 /// AppState.shared.container からFileBrowserViewControllerを生成してナビゲーション階層を構築する。

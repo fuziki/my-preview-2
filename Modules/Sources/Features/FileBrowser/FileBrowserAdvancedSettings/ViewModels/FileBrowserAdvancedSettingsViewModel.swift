@@ -1,6 +1,6 @@
+import Core
 import Foundation
 import Observation
-import Core
 
 // MARK: - FileBrowserAdvancedSettingsViewModel
 

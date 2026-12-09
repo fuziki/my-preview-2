@@ -1,5 +1,5 @@
-import UIKit
 import Localization
+import UIKit
 
 public final class EmptyStateView: UIView {
 

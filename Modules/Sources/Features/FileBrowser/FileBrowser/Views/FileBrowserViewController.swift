@@ -1,7 +1,7 @@
-import UIKit
-import UniformTypeIdentifiers
 import Core
 import Localization
+import UIKit
+import UniformTypeIdentifiers
 
 // MARK: - FileBrowserViewController
 

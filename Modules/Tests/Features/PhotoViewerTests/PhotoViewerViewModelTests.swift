@@ -1,8 +1,8 @@
-import Testing
 import Core
-import UIKit
 import Foundation
 import MocksForTest
+import Testing
+import UIKit
 @testable import PhotoViewer
 
 // MARK: - テスト

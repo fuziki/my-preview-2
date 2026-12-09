@@ -1,7 +1,7 @@
-import Foundation
-import Observation
 import Core
+import Foundation
 import Localization
+import Observation
 
 @Observable
 final class FileBrowserViewModel {

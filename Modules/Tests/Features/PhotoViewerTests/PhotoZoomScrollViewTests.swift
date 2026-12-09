@@ -1,6 +1,6 @@
+import Core
 import Testing
 import UIKit
-import Core
 @testable import PhotoViewer
 
 // MARK: - テスト
