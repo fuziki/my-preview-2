@@ -14,7 +14,8 @@ concurrency:
 jobs:
   simulator-tests:
     name: Simulator tests
-    runs-on: macos-latest
+    # macos-latest（macOS 26）にはXcode 26系しか無いため、Xcode 27入りの専用イメージを使う
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -22,7 +23,7 @@ jobs:
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: "27.2"
 
       - name: Run tests
         run: make test
