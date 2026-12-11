@@ -14,7 +14,7 @@ Browse JPEG files in a folder, view Exif metadata, and save photos to your iOS p
 ## Requirements
 
 - iOS 26+
-- Xcode 26+
+- Xcode 27+
 
 ## Setup
 
