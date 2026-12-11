@@ -149,6 +149,13 @@ final class FileBrowserViewModel {
         updateSections()
     }
 
+    /// 永続化ストアからキーワード期間を再読み込みし、セクションを再構築する。
+    /// キーワード期間画面で期間が編集された後に呼ぶ。
+    func refreshKeywordPeriods() {
+        keywordPeriods = keywordPeriodStore.allPeriods()
+        updateSections()
+    }
+
     /// 指定URLの保存日時キャッシュのみを更新し、フィルタ適用済みセクションを再構築する。
     /// 全て保存フローで1枚保存するたびに呼ばれる。保存日時以外（レーティング・カラーラベル）は
     /// 変化しないため、refreshRatingsAndLabels() のような全ストア再読み込みは行わない。
@@ -221,12 +228,16 @@ final class FileBrowserViewModel {
         return f
     }()
 
-    /// Section.IDをローカライズされた日付文字列に変換する
+    /// Section.IDをローカライズされた日付文字列に変換する。期間に属するセクションは「日付 · 期間名, 期間名」にする
     func sectionTitle(for id: FileBrowserSection.ID) -> String {
+        let dateTitle: String
         if let date = sectionKeyFormatter.date(from: id.dateKey) {
-            return sectionDisplayFormatter.string(from: date)
+            dateTitle = sectionDisplayFormatter.string(from: date)
+        } else {
+            dateTitle = id.dateKey
         }
-        return id.dateKey
+        guard !id.periodNames.isEmpty else { return dateTitle }
+        return "\(dateTitle) · \(id.periodNames.joined(separator: ", "))"
     }
 
     /// Section.IDからSectionの実態を引く
@@ -257,8 +268,13 @@ final class FileBrowserViewModel {
     private let savedDateStore: any SavedDateStoreProtocol
     private let ratingStore: any PhotoRatingStoreProtocol
     private let colorLabelStore: any ColorLabelStoreProtocol
+    private let keywordPeriodStore: any KeywordPeriodStoreProtocol
     /// フィルター済み写真リストの唯一の真実（SSOT）。PhotoViewerと共有する
     private let photoCollectionStore: any PhotoCollectionStoreProtocol
+
+    /// セクション分割に使うキーワード期間のキャッシュ。
+    /// updateSections() は「全て保存」で1枚ごとに呼ばれるため、毎回ストアを引かずここに保持する
+    private var keywordPeriods: [KeywordPeriod] = []
 
     // MARK: - 初期化
 
@@ -267,6 +283,7 @@ final class FileBrowserViewModel {
         self.savedDateStore = dependencies.savedDateStore
         self.ratingStore = dependencies.ratingStore
         self.colorLabelStore = dependencies.colorLabelStore
+        self.keywordPeriodStore = dependencies.keywordPeriodStore
         self.settings = dependencies.settings
         self.photoCollectionStore = dependencies.photoCollectionStore
         // UserDefaultsSettingsStoreから復元する（デフォルト値・クランプはそちらに一元化されている）
@@ -344,6 +361,7 @@ final class FileBrowserViewModel {
         ratingsByURL = ratingStore.allRatings()
         labelsByURL = colorLabelStore.allLabels()
         savedDatesByURL = savedDateStore.allDates()
+        keywordPeriods = keywordPeriodStore.allPeriods()
         updateSections()
         restoreLastViewedItemIDIfNeeded()
         isLoading = false
@@ -369,20 +387,28 @@ final class FileBrowserViewModel {
         // store.urls（SSOT）の順にFileItemを引き直し、日付キーでグルーピングしてsectionsを構築する
         let itemsByURL = Dictionary(uniqueKeysWithValues: loadedItems.map { ($0.url, $0) })
         let orderedItems = photoCollectionStore.urls.compactMap { itemsByURL[$0] }
-        var sectionMap: [String: [FileItem]] = [:]
-        var sectionOrder: [String] = []
+
+        // 並び順（撮影日順）は崩さず、「日付 + 属する期間の組み合わせ」が変わる位置で区切る。
+        // 同じ組み合わせが別のセクションを挟んで再び現れても、まとめずに別セクションにする
+        // （まとめるとSSOTの並び順とセクション順が食い違うため）。名前が同じでもIDはoccurrenceで一意にする。
+        var runs: [(id: FileBrowserSection.ID, items: [FileItem])] = []
+        var occurrenceCounts: [FileBrowserSection.ID: Int] = [:]
         for item in orderedItems {
-            let date = item.captureDate ?? Date.distantFuture
-            let key = sectionKeyFormatter.string(from: date)
-            if sectionMap[key] == nil {
-                sectionMap[key] = []
-                sectionOrder.append(key)
+            let dateKey = sectionKeyFormatter.string(from: item.captureDate ?? Date.distantFuture)
+            // 撮影日時が無い写真はどの期間にも属さない
+            let periodNames = item.captureDate.map { keywordPeriods.keywords(at: $0) } ?? []
+            let baseID = FileBrowserSection.ID(dateKey: dateKey, periodNames: periodNames)
+            if let last = runs.last,
+               last.id.dateKey == dateKey, last.id.periodNames == periodNames {
+                runs[runs.count - 1].items.append(item)
+            } else {
+                let occurrence = occurrenceCounts[baseID, default: 0]
+                occurrenceCounts[baseID] = occurrence + 1
+                let id = FileBrowserSection.ID(dateKey: dateKey, periodNames: periodNames, occurrence: occurrence)
+                runs.append((id: id, items: [item]))
             }
-            sectionMap[key]!.append(item)
         }
-        sections = sectionOrder.map { key in
-            FileBrowserSection(id: .init(dateKey: key), items: sectionMap[key] ?? [])
-        }
+        sections = runs.map { FileBrowserSection(id: $0.id, items: $0.items) }
     }
 
     /// lastViewedItemIDが未設定の場合に限りlastViewedItemから復元する（初回ロード時に使用）

@@ -114,6 +114,12 @@ public final class FileBrowserViewController: UIViewController {
         startObservingViewMode()
     }
 
+    override public func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // キーワード期間画面で期間が編集された可能性があるため、戻ってきたときにセクションへ反映する
+        viewModel.refreshKeywordPeriods()
+    }
+
     // MARK: - セットアップ
 
     private func setupViews() {

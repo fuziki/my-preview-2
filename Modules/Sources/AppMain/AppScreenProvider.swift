@@ -120,6 +120,7 @@ final class AppScreenProvider: ScreenProviding {
             colorLabelStore: colorLabelStore,
             settings: settingsStore,
             thumbnailService: thumbnailService,
+            keywordPeriodStore: keywordPeriodStore,
             photoCollectionStore: photoCollectionStore
         )
         return FileBrowserViewController(

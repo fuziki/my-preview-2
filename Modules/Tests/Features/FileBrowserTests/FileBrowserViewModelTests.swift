@@ -14,6 +14,7 @@ struct FileBrowserViewModelTests {
     let ratingStore: MockPhotoRatingStore
     let colorLabelStore: MockColorLabelStore
     let thumbnailService: MockThumbnailService
+    let keywordPeriodStore: MockKeywordPeriodStore
     /// フィルター済み写真リストの唯一の真実（SSOT）。PhotoViewerと共有する体でFileBrowserViewModelが書き込む
     let photoCollectionStore: PhotoCollectionStore
     let viewModel: FileBrowserViewModel
@@ -25,6 +26,7 @@ struct FileBrowserViewModelTests {
         ratingStore = MockPhotoRatingStore()
         colorLabelStore = MockColorLabelStore()
         thumbnailService = MockThumbnailService()
+        keywordPeriodStore = MockKeywordPeriodStore()
         photoCollectionStore = PhotoCollectionStore()
         viewModel = FileBrowserViewModel(dependencies: FileBrowserDependencies(
             fileSystemService: fileSystemService,
@@ -33,6 +35,7 @@ struct FileBrowserViewModelTests {
             colorLabelStore: colorLabelStore,
             settings: settings,
             thumbnailService: thumbnailService,
+            keywordPeriodStore: keywordPeriodStore,
             photoCollectionStore: photoCollectionStore
         ))
     }
@@ -46,6 +49,7 @@ struct FileBrowserViewModelTests {
             colorLabelStore: colorLabelStore,
             settings: settings,
             thumbnailService: thumbnailService,
+            keywordPeriodStore: keywordPeriodStore,
             photoCollectionStore: photoCollectionStore
         )
     }
@@ -233,6 +237,98 @@ struct FileBrowserViewModelTests {
 
         let section = try #require(viewModel.sections.first)
         #expect(section.items.count == 2)
+    }
+
+    // MARK: - 期間ごとのセクション分割
+
+    private func date(day: Int, hour: Int = 12) -> Date {
+        Calendar.current.date(from: DateComponents(year: 2024, month: 3, day: day, hour: hour))!
+    }
+
+    private func period(_ name: String, from start: Date, to end: Date) -> KeywordPeriod {
+        KeywordPeriod(name: name, start: start, end: end)
+    }
+
+    private func item(_ name: String, at date: Date) -> FileItem {
+        FileItem(url: URL(fileURLWithPath: "/tmp/\(name).jpg"), captureDate: date)
+    }
+
+    @Test
+    func sections_noPeriod_splitsOnlyByDate() async {
+        fileSystemService.stubbedItems = [item("a", at: date(day: 1)), item("b", at: date(day: 2))]
+        await viewModel.selectFolder(URL(fileURLWithPath: "/tmp"))
+
+        #expect(viewModel.sections.map(\.id.periodNames) == [[], []])
+        #expect(viewModel.sectionTitle(for: viewModel.sections[0].id) == viewModel.sectionTitle(for: .init(dateKey: "2024-03-01")))
+    }
+
+    @Test
+    func sections_overlappingPeriods_splitIntoA_AB_B() async {
+        // A: 1〜5日、B: 3〜8日。1〜2日=A、3〜5日=A+B、6〜8日=B
+        keywordPeriodStore.periods = [
+            period("A", from: date(day: 1, hour: 0), to: date(day: 5, hour: 23)),
+            period("B", from: date(day: 3, hour: 0), to: date(day: 8, hour: 23)),
+        ]
+        fileSystemService.stubbedItems = (1...8).map { item("p\($0)", at: date(day: $0)) }
+        await viewModel.selectFolder(URL(fileURLWithPath: "/tmp"))
+
+        let names = viewModel.sections.map(\.id.periodNames)
+        #expect(names == [["A"], ["A"], ["A", "B"], ["A", "B"], ["A", "B"], ["B"], ["B"], ["B"]])
+    }
+
+    @Test
+    func sections_periodChangeWithinSameDay_splitsSection() async {
+        // 同じ日でも期間の組み合わせが変わる位置で区切る
+        keywordPeriodStore.periods = [period("A", from: date(day: 1, hour: 10), to: date(day: 1, hour: 12))]
+        fileSystemService.stubbedItems = [
+            item("a", at: date(day: 1, hour: 9)),
+            item("b", at: date(day: 1, hour: 11)),
+            item("c", at: date(day: 1, hour: 15)),
+        ]
+        await viewModel.selectFolder(URL(fileURLWithPath: "/tmp"))
+
+        #expect(viewModel.sections.map(\.id.periodNames) == [[], ["A"], []])
+        #expect(viewModel.sections.map(\.items.count) == [1, 1, 1])
+    }
+
+    @Test
+    func sections_recurringCombination_keepsOrderWithUniqueIDs() async {
+        // A: 9〜15時、B: 11〜13時。A → A+B → A の順になり、同名のAセクションもIDは別になる
+        keywordPeriodStore.periods = [
+            period("A", from: date(day: 1, hour: 9), to: date(day: 1, hour: 15)),
+            period("B", from: date(day: 1, hour: 11), to: date(day: 1, hour: 13)),
+        ]
+        fileSystemService.stubbedItems = [
+            item("a", at: date(day: 1, hour: 10)),
+            item("b", at: date(day: 1, hour: 12)),
+            item("c", at: date(day: 1, hour: 14)),
+        ]
+        await viewModel.selectFolder(URL(fileURLWithPath: "/tmp"))
+
+        let sections = viewModel.sections
+        #expect(sections.map(\.id.periodNames) == [["A"], ["A", "B"], ["A"]])
+        #expect(Set(sections.map(\.id)).count == 3)
+        #expect(viewModel.sectionTitle(for: sections[0].id) == viewModel.sectionTitle(for: sections[2].id))
+        // 並び順は撮影日順のまま
+        #expect(viewModel.items.map(\.name) == ["a.jpg", "b.jpg", "c.jpg"])
+    }
+
+    @Test
+    func sectionTitle_withPeriods_appendsPeriodNames() {
+        let title = viewModel.sectionTitle(for: .init(dateKey: "2024-01-15", periodNames: ["A", "B"]))
+        #expect(title.hasSuffix(" · A, B"))
+    }
+
+    @Test
+    func refreshKeywordPeriods_rebuildsSections() async {
+        fileSystemService.stubbedItems = [item("a", at: date(day: 1))]
+        await viewModel.selectFolder(URL(fileURLWithPath: "/tmp"))
+        #expect(viewModel.sections.first?.id.periodNames == [])
+
+        keywordPeriodStore.periods = [period("A", from: date(day: 1, hour: 0), to: date(day: 1, hour: 23))]
+        viewModel.refreshKeywordPeriods()
+
+        #expect(viewModel.sections.first?.id.periodNames == ["A"])
     }
 
     // MARK: - photoCollectionStore（SSOT）連携
