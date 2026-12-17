@@ -13,6 +13,10 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/green-dark.png"><img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/yellow-dark.png"><img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/blue-dark.png"><img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/pink-dark.png"><img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"></picture>
 </p>
 
+<p align="center">
+  <img src="readme-assets/screenshots/iphone-list.png" width="240" alt="Folder grid"> <img src="readme-assets/screenshots/iphone-rating.png" width="240" alt="Rating and color labels"> <img src="readme-assets/screenshots/iphone-exif.png" width="240" alt="Exif info">
+</p>
+
 ## Features
 
 - Pick a folder and list JPEG files
