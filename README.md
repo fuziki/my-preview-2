@@ -5,24 +5,33 @@
 <h1 align="center">my-preview</h1>
 
 <p align="center">
-  A simple JPEG photo browser for iOS.<br>
-  Browse JPEG files in a folder, view Exif metadata, and save photos to your iOS photo library.
+  <b>Pick your keepers after the shoot.</b><br>
+  A simple JPEG photo browser for iOS.
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/green-dark.png"><img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/yellow-dark.png"><img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/blue-dark.png"><img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/pink-dark.png"><img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"></picture>
+  Browse JPEGs in a folder, rate and label them, check the Exif,<br>
+  and save only the ones you chose to your photo library.
 </p>
 
 <p align="center">
-  <img src="readme-assets/screenshots/iphone-list.png" width="240" alt="Folder grid"> <img src="readme-assets/screenshots/iphone-rating.png" width="240" alt="Rating and color labels"> <img src="readme-assets/screenshots/iphone-exif.png" width="240" alt="Exif info">
+  <img src="readme-assets/screenshots/iphone-list.png" width="240" alt="Folder grouped by capture date"> <img src="readme-assets/screenshots/iphone-rating.png" width="240" alt="Rating and color labels"> <img src="readme-assets/screenshots/iphone-exif.png" width="240" alt="Exif info">
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/red-dark.png"><img src="readme-assets/app-icons/red.png" width="56" alt="red app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/green-dark.png"><img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/yellow-dark.png"><img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/blue-dark.png"><img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/pink-dark.png"><img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"></picture><br>
+  <sub>Pick your favorite app icon color</sub>
 </p>
 
 ## Features
 
-- Pick a folder and list JPEG files
+- Pick a folder and list its JPEG files, grouped by capture date
+- Grid and list views, sorted oldest or newest first
+- Rate photos with 1–5 stars and 6 color labels, then filter by them
 - Full-screen viewer with pinch-to-zoom and double-tap zoom
 - Exif metadata display (ISO, focal length, exposure, f-number, shutter speed)
 - Save photos to the iOS photo library without re-encoding
+- Five app icon colors to choose from
 
 ## Requirements
 
