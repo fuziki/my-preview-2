@@ -1,10 +1,19 @@
-# my-preview
+<p align="center">
+  <img src="readme-assets/app-icons/red.png" width="128" alt="red app icon">
+  <img src="readme-assets/app-icons/red-dark.png" width="128" alt="red app icon (dark)">
+</p>
 
-A simple JPEG photo browser for iOS.
+<h1 align="center">my-preview</h1>
 
-Browse JPEG files in a folder, view Exif metadata, and save photos to your iOS photo library.
+<p align="center">
+  A simple JPEG photo browser for iOS.<br>
+  Browse JPEG files in a folder, view Exif metadata, and save photos to your iOS photo library.
+</p>
 
-<img src="readme-assets/app-icons/red.png" width="72" alt="red app icon"> <img src="readme-assets/app-icons/green.png" width="72" alt="green app icon"> <img src="readme-assets/app-icons/yellow.png" width="72" alt="yellow app icon"> <img src="readme-assets/app-icons/blue.png" width="72" alt="blue app icon"> <img src="readme-assets/app-icons/pink.png" width="72" alt="pink app icon">
+<p align="center">
+  <img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"> <img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"> <img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"> <img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"><br>
+  <img src="readme-assets/app-icons/green-dark.png" width="56" alt="green app icon (dark)"> <img src="readme-assets/app-icons/yellow-dark.png" width="56" alt="yellow app icon (dark)"> <img src="readme-assets/app-icons/blue-dark.png" width="56" alt="blue app icon (dark)"> <img src="readme-assets/app-icons/pink-dark.png" width="56" alt="pink app icon (dark)">
+</p>
 
 ## Features
 
