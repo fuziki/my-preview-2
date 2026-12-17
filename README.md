@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="readme-assets/screenshots/iphone-list.png" width="240" alt="Folder grouped by capture date"> <img src="readme-assets/screenshots/iphone-rating.png" width="240" alt="Rating and color labels"> <img src="readme-assets/screenshots/iphone-exif.png" width="240" alt="Exif info">
+  <img src="readme-assets/screenshots/iphone-list.png" width="190" alt="Folder grouped by capture date"> <img src="readme-assets/screenshots/iphone-filter.png" width="190" alt="Filter by stars and color labels"> <img src="readme-assets/screenshots/iphone-rating.png" width="190" alt="Rating and color labels"> <img src="readme-assets/screenshots/iphone-exif.png" width="190" alt="Exif info">
 </p>
 
 <p align="center">
