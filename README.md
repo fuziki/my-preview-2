@@ -1,6 +1,5 @@
 <p align="center">
-  <img src="readme-assets/app-icons/red.png" width="128" alt="red app icon">
-  <img src="readme-assets/app-icons/red-dark.png" width="128" alt="red app icon (dark)">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/red-dark.png"><img src="readme-assets/app-icons/red.png" width="128" alt="red app icon"></picture>
 </p>
 
 <h1 align="center">my-preview</h1>
@@ -11,8 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"> <img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"> <img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"> <img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"><br>
-  <img src="readme-assets/app-icons/green-dark.png" width="56" alt="green app icon (dark)"> <img src="readme-assets/app-icons/yellow-dark.png" width="56" alt="yellow app icon (dark)"> <img src="readme-assets/app-icons/blue-dark.png" width="56" alt="blue app icon (dark)"> <img src="readme-assets/app-icons/pink-dark.png" width="56" alt="pink app icon (dark)">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/green-dark.png"><img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/yellow-dark.png"><img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/blue-dark.png"><img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/pink-dark.png"><img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"></picture>
 </p>
 
 ## Features
