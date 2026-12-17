@@ -19,6 +19,7 @@ final class AppScreenProvider: ScreenProviding {
     private let keywordPeriodStore: any KeywordPeriodStoreProtocol
     private let settingsStore: any UserDefaultsSettingsStoreProtocol<UserDefaultsSettings>
     private let photoCollectionStore: any PhotoCollectionStoreProtocol
+    private let appIconService: any AppIconServiceProtocol
 
     // MARK: - 初期化
 
@@ -32,7 +33,8 @@ final class AppScreenProvider: ScreenProviding {
         colorLabelStore: any ColorLabelStoreProtocol,
         keywordPeriodStore: any KeywordPeriodStoreProtocol,
         settingsStore: any UserDefaultsSettingsStoreProtocol<UserDefaultsSettings>,
-        photoCollectionStore: any PhotoCollectionStoreProtocol
+        photoCollectionStore: any PhotoCollectionStoreProtocol,
+        appIconService: any AppIconServiceProtocol
     ) {
         self.fileSystemService = fileSystemService
         self.imageLoaderService = imageLoaderService
@@ -44,6 +46,7 @@ final class AppScreenProvider: ScreenProviding {
         self.keywordPeriodStore = keywordPeriodStore
         self.settingsStore = settingsStore
         self.photoCollectionStore = photoCollectionStore
+        self.appIconService = appIconService
     }
 
     // MARK: - ScreenProviding
@@ -82,6 +85,7 @@ final class AppScreenProvider: ScreenProviding {
             let onClearCacheRequested
         ):
             return FileBrowserAdvancedSettingsViewController(
+                dependencies: FileBrowserAdvancedSettingsDependencies(appIconService: appIconService),
                 isRatingEnabled: isRatingEnabled,
                 isRatingOnSaveEnabled: isRatingOnSaveEnabled,
                 pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,

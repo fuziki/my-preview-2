@@ -38,6 +38,10 @@ final class FileBrowserAdvancedSettingsViewModel {
         didSet { onOverlayButtonSizeChange(overlayButtonSize) }
     }
 
+    /// 現在のアプリアイコンの色。変更はOSの確認アラートを経て成功した場合のみ反映する。
+    private(set) var appIconColor: AppIconColor
+
+    private let appIconService: any AppIconServiceProtocol
     private let onRatingEnabledChange: (Bool) -> Void
     private let onRatingOnSaveEnabledChange: (Bool) -> Void
     private let onPipAutoAdvanceIntervalSecondsChange: (Int) -> Void
@@ -46,6 +50,7 @@ final class FileBrowserAdvancedSettingsViewModel {
     private let onClearCacheRequested: () -> (isRatingEnabled: Bool, isRatingOnSaveEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
 
     init(
+        dependencies: FileBrowserAdvancedSettingsDependencies,
         isRatingEnabled: Bool,
         isRatingOnSaveEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
@@ -58,6 +63,8 @@ final class FileBrowserAdvancedSettingsViewModel {
         onOverlayButtonSizeChange: @escaping (PhotoViewerOverlayButtonSize) -> Void,
         onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, isRatingOnSaveEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     ) {
+        self.appIconService = dependencies.appIconService
+        self.appIconColor = dependencies.appIconService.currentColor
         self.isRatingEnabled = isRatingEnabled
         self.isRatingOnSaveEnabled = isRatingOnSaveEnabled
         self.pipAutoAdvanceIntervalSeconds = pipAutoAdvanceIntervalSeconds
@@ -69,6 +76,17 @@ final class FileBrowserAdvancedSettingsViewModel {
         self.onButtonAutoAdvanceIntervalMillisecondsChange = onButtonAutoAdvanceIntervalMillisecondsChange
         self.onOverlayButtonSizeChange = onOverlayButtonSizeChange
         self.onClearCacheRequested = onClearCacheRequested
+    }
+
+    /// アプリアイコンの色を変更する。失敗した場合は選択を変えない。
+    func selectAppIconColor(_ color: AppIconColor) async {
+        guard color != appIconColor else { return }
+        do {
+            try await appIconService.setColor(color)
+            appIconColor = color
+        } catch {
+            appIconColor = appIconService.currentColor
+        }
     }
 
     /// キャッシュを消去し、リセット後の値をこのViewModelへも反映する

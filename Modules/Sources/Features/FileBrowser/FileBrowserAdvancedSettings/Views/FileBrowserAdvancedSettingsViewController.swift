@@ -11,6 +11,7 @@ import UIKit
 public final class FileBrowserAdvancedSettingsViewController: UIHostingController<FileBrowserAdvancedSettingsView> {
 
     public init(
+        dependencies: FileBrowserAdvancedSettingsDependencies,
         isRatingEnabled: Bool,
         isRatingOnSaveEnabled: Bool,
         pipAutoAdvanceIntervalSeconds: Int,
@@ -24,6 +25,7 @@ public final class FileBrowserAdvancedSettingsViewController: UIHostingControlle
         onClearCacheRequested: @escaping () -> (isRatingEnabled: Bool, isRatingOnSaveEnabled: Bool, pipAutoAdvanceIntervalSeconds: Int, buttonAutoAdvanceIntervalMilliseconds: Int, overlayButtonSize: PhotoViewerOverlayButtonSize)
     ) {
         let viewModel = FileBrowserAdvancedSettingsViewModel(
+            dependencies: dependencies,
             isRatingEnabled: isRatingEnabled,
             isRatingOnSaveEnabled: isRatingOnSaveEnabled,
             pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,

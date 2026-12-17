@@ -66,6 +66,13 @@ public enum L10n {
         public static var overlayButtonSizeMedium: String { tr("file_browser.overlay_button_size_medium") }
         public static var overlayButtonSizeLarge: String { tr("file_browser.overlay_button_size_large") }
 
+        public static var appIcon: String { tr("file_browser.app_icon") }
+        public static var appIconRed: String { tr("file_browser.app_icon_red") }
+        public static var appIconGreen: String { tr("file_browser.app_icon_green") }
+        public static var appIconYellow: String { tr("file_browser.app_icon_yellow") }
+        public static var appIconBlue: String { tr("file_browser.app_icon_blue") }
+        public static var appIconPink: String { tr("file_browser.app_icon_pink") }
+
         public static var ratingOnSave: String { tr("file_browser.rating_on_save") }
         public static var ratingOnSaveFooter: String { tr("file_browser.rating_on_save_footer") }
 

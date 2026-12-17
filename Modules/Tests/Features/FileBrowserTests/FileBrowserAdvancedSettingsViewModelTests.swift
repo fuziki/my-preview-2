@@ -1,11 +1,13 @@
 import Core
 import Foundation
+import MocksForTest
 import Testing
 @testable import FileBrowser
 
 struct FileBrowserAdvancedSettingsViewModelTests {
 
     private func makeViewModel(
+        appIconService: MockAppIconService = MockAppIconService(),
         isRatingEnabled: Bool = true,
         isRatingOnSaveEnabled: Bool = true,
         pipAutoAdvanceIntervalSeconds: Int = 5,
@@ -21,6 +23,7 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         }
     ) -> FileBrowserAdvancedSettingsViewModel {
         FileBrowserAdvancedSettingsViewModel(
+            dependencies: FileBrowserAdvancedSettingsDependencies(appIconService: appIconService),
             isRatingEnabled: isRatingEnabled,
             isRatingOnSaveEnabled: isRatingOnSaveEnabled,
             pipAutoAdvanceIntervalSeconds: pipAutoAdvanceIntervalSeconds,
@@ -164,5 +167,49 @@ struct FileBrowserAdvancedSettingsViewModelTests {
         viewModel.overlayButtonSize = .medium
 
         #expect(changedValues == [.medium])
+    }
+
+    // MARK: - アプリアイコン
+
+    private struct IconChangeError: Error {}
+
+    @Test
+    func init_readsCurrentAppIconColorFromService() {
+        let viewModel = makeViewModel(appIconService: MockAppIconService(currentColor: .blue))
+
+        #expect(viewModel.appIconColor == .blue)
+    }
+
+    @Test
+    func selectAppIconColor_updatesServiceAndState() async {
+        let service = MockAppIconService(currentColor: .red)
+        let viewModel = makeViewModel(appIconService: service)
+
+        await viewModel.selectAppIconColor(.green)
+
+        #expect(viewModel.appIconColor == .green)
+        #expect(service.currentColor == .green)
+        #expect(service.setColorCallCount == 1)
+    }
+
+    @Test
+    func selectAppIconColor_sameColor_doesNotCallService() async {
+        let service = MockAppIconService(currentColor: .pink)
+        let viewModel = makeViewModel(appIconService: service)
+
+        await viewModel.selectAppIconColor(.pink)
+
+        #expect(service.setColorCallCount == 0)
+    }
+
+    @Test
+    func selectAppIconColor_onFailure_keepsPreviousColor() async {
+        let service = MockAppIconService(currentColor: .red)
+        service.errorToThrow = IconChangeError()
+        let viewModel = makeViewModel(appIconService: service)
+
+        await viewModel.selectAppIconColor(.yellow)
+
+        #expect(viewModel.appIconColor == .red)
     }
 }

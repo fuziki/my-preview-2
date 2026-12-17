@@ -43,6 +43,9 @@ final class AppContainer {
     /// フィルター済み写真リストの唯一の真実（SSOT）。FileBrowserとPhotoViewerへ同一インスタンスを注入する
     private let photoCollectionStore: any PhotoCollectionStoreProtocol = PhotoCollectionStore()
 
+    /// アプリアイコンの色の読み書き。FileBrowserの詳細設定画面へ注入する
+    private let appIconService: any AppIconServiceProtocol = AppIconService()
+
     #if targetEnvironment(simulator)
     /// シミュレータでは実ファイルが存在しないため、ファイルIO系サービスをモックに差し替える
     private lazy var fileSystemService: any FileSystemServiceProtocol = MockFileSystemService()
@@ -70,6 +73,7 @@ final class AppContainer {
         colorLabelStore: colorLabelStore,
         keywordPeriodStore: keywordPeriodStore,
         settingsStore: settingsStore,
-        photoCollectionStore: photoCollectionStore
+        photoCollectionStore: photoCollectionStore,
+        appIconService: appIconService
     )
 }

@@ -47,6 +47,12 @@
 "file_browser.overlay_button_size_small" = "Small";
 "file_browser.overlay_button_size_medium" = "Medium";
 "file_browser.overlay_button_size_large" = "Large";
+"file_browser.app_icon" = "App Icon";
+"file_browser.app_icon_red" = "Red";
+"file_browser.app_icon_green" = "Green";
+"file_browser.app_icon_yellow" = "Yellow";
+"file_browser.app_icon_blue" = "Blue";
+"file_browser.app_icon_pink" = "Pink";
 "file_browser.rating_on_save" = "Add Rating When Saving";
 "file_browser.rating_on_save_footer" = "Adds the stars set in this app as the photo's rating in the Photos library when saving. Requires iOS 27 or later.";
 "file_browser.keyword_periods.title" = "Keyword Periods";
