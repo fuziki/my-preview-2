@@ -10,13 +10,25 @@
 </p>
 
 <p align="center">
-  Browse JPEGs in a folder, rate and label them, check the Exif,<br>
+  Browse JPEGs in a folder, rate and label them, check the Exif,
   and save only the ones you chose to your photo library.
 </p>
 
-<p align="center">
-  <img src="readme-assets/screenshots/iphone-list.png" width="190" alt="Folder grouped by capture date"> <img src="readme-assets/screenshots/iphone-filter.png" width="190" alt="Filter by stars and color labels"> <img src="readme-assets/screenshots/iphone-rating.png" width="190" alt="Rating and color labels"> <img src="readme-assets/screenshots/iphone-exif.png" width="190" alt="Exif info">
-</p>
+<!-- 画像の列幅を &nbsp; で確保して、狭い画面では縮まず横スクロールさせる -->
+<table>
+  <tr>
+    <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+  </tr>
+  <tr>
+    <td><img src="readme-assets/screenshots/iphone-list.png" width="240" alt="Folder grouped by capture date"></td>
+    <td><img src="readme-assets/screenshots/iphone-filter.png" width="240" alt="Filter by stars and color labels"></td>
+    <td><img src="readme-assets/screenshots/iphone-rating.png" width="240" alt="Rating and color labels"></td>
+    <td><img src="readme-assets/screenshots/iphone-exif.png" width="240" alt="Exif info"></td>
+  </tr>
+</table>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/red-dark.png"><img src="readme-assets/app-icons/red.png" width="56" alt="red app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/green-dark.png"><img src="readme-assets/app-icons/green.png" width="56" alt="green app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/yellow-dark.png"><img src="readme-assets/app-icons/yellow.png" width="56" alt="yellow app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/blue-dark.png"><img src="readme-assets/app-icons/blue.png" width="56" alt="blue app icon"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="readme-assets/app-icons/pink-dark.png"><img src="readme-assets/app-icons/pink.png" width="56" alt="pink app icon"></picture><br>
