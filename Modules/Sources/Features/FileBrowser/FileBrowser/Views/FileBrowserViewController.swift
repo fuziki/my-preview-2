@@ -257,8 +257,8 @@ public final class FileBrowserViewController: UIViewController {
         if let sheet = filterViewController.sheetPresentationController {
             // 固定のhalf detentではなく、コンテンツの理想の高さにフィットさせる（Core共通実装）
             sheet.detents = [filterViewController.contentFittingSheetDetent(presentingViewWidth: view.bounds.width)]
-            // ダイミングビューを外し、シート表示中も裏のファイルリストを操作できるようにする
-            sheet.largestUndimmedDetentIdentifier = .contentFitting
+            // シート上部にグラバー（つまみ）を表示する
+            sheet.prefersGrabberVisible = true
             sheet.delegate = self
         }
         present(filterViewController, animated: true)

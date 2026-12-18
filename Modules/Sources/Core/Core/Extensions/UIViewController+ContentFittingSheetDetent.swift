@@ -4,8 +4,6 @@ import UIKit
 
 public extension UISheetPresentationController.Detent.Identifier {
     /// `contentFittingSheetDetent(presentingViewWidth:)` が返すDetentの識別子。
-    /// `sheet.largestUndimmedDetentIdentifier` に指定すると、シート表示中も裏のViewを操作できる
-    /// （ダイミングビューが外れ、シート範囲外へのタッチが裏のViewへそのまま届くようになる）。
     static let contentFitting = UISheetPresentationController.Detent.Identifier("contentFitting")
 }
 
