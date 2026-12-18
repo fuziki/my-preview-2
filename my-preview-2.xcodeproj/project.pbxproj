@@ -7,13 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		478CF7CD30D44694000D5DC0 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 478CF7CC30D44694000D5DC0 /* Core */; };
+		47C0A0012F0000000000A00F /* AppMain in Frameworks */ = {isa = PBXBuildFile; productRef = 47C0A0012F0000000000A00C /* AppMain */; };
+		47C0A0012F0000000000A011 /* Mocks in Frameworks */ = {isa = PBXBuildFile; productRef = 47C0A0012F0000000000A00E /* Mocks */; };
 		47D00ED02FC2DD7700F217FE /* AppMain in Frameworks */ = {isa = PBXBuildFile; productRef = 47D00ECF2FC2DD7700F217FE /* AppMain */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		47C0A0012F0000000000A008 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 47D00D632FA2085100F217FE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 47D00D6A2FA2085100F217FE;
+			remoteInfo = "my-preview-2";
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		47B8EA17300BCA030089E8DD /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		47B8EA18300BCA030089E8DD /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		47B8EA19300BCA030089E8DD /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		47C0A0012F0000000000A002 /* my-preview-2Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "my-preview-2Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		47D00D6B2FA2085100F217FE /* my-preview-2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "my-preview-2.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		47D00ECD2FC2DD3600F217FE /* Modules */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Modules; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -39,6 +53,11 @@
 			path = docs;
 			sourceTree = "<group>";
 		};
+		47C0A0012F0000000000A003 /* my-preview-2Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "my-preview-2Tests";
+			sourceTree = "<group>";
+		};
 		47D00D6D2FA2085100F217FE /* my-preview-2 */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -55,6 +74,16 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		47C0A0012F0000000000A005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47C0A0012F0000000000A00F /* AppMain in Frameworks */,
+				47C0A0012F0000000000A011 /* Mocks in Frameworks */,
+				478CF7CD30D44694000D5DC0 /* Core in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		47D00D682FA2085100F217FE /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -77,6 +106,7 @@
 				47D00ECD2FC2DD3600F217FE /* Modules */,
 				47D00E0C2FA25E3B00F217FE /* Config */,
 				47D00D6D2FA2085100F217FE /* my-preview-2 */,
+				47C0A0012F0000000000A003 /* my-preview-2Tests */,
 				47D00ECE2FC2DD7700F217FE /* Frameworks */,
 				47D00D6C2FA2085100F217FE /* Products */,
 			);
@@ -86,6 +116,7 @@
 			isa = PBXGroup;
 			children = (
 				47D00D6B2FA2085100F217FE /* my-preview-2.app */,
+				47C0A0012F0000000000A002 /* my-preview-2Tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -100,6 +131,32 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		47C0A0012F0000000000A001 /* my-preview-2Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47C0A0012F0000000000A009 /* Build configuration list for PBXNativeTarget "my-preview-2Tests" */;
+			buildPhases = (
+				47C0A0012F0000000000A004 /* Sources */,
+				47C0A0012F0000000000A005 /* Frameworks */,
+				47C0A0012F0000000000A006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47C0A0012F0000000000A007 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				47C0A0012F0000000000A003 /* my-preview-2Tests */,
+			);
+			name = "my-preview-2Tests";
+			packageProductDependencies = (
+				47C0A0012F0000000000A00C /* AppMain */,
+				47C0A0012F0000000000A00E /* Mocks */,
+				478CF7CC30D44694000D5DC0 /* Core */,
+			);
+			productName = "my-preview-2Tests";
+			productReference = 47C0A0012F0000000000A002 /* my-preview-2Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		47D00D6A2FA2085100F217FE /* my-preview-2 */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 47D00D7E2FA2085200F217FE /* Build configuration list for PBXNativeTarget "my-preview-2" */;
@@ -133,6 +190,10 @@
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
+					47C0A0012F0000000000A001 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = 47D00D6A2FA2085100F217FE;
+					};
 					47D00D6A2FA2085100F217FE = {
 						CreatedOnToolsVersion = 26.0.1;
 					};
@@ -154,11 +215,19 @@
 			projectRoot = "";
 			targets = (
 				47D00D6A2FA2085100F217FE /* my-preview-2 */,
+				47C0A0012F0000000000A001 /* my-preview-2Tests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		47C0A0012F0000000000A006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		47D00D692FA2085100F217FE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -169,6 +238,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		47C0A0012F0000000000A004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		47D00D672FA2085100F217FE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -178,7 +254,55 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		47C0A0012F0000000000A007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 47D00D6A2FA2085100F217FE /* my-preview-2 */;
+			targetProxy = 47C0A0012F0000000000A008 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		47C0A0012F0000000000A00A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "fuziki.my-preview-2.screenshots";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/my-preview-2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/my-preview-2";
+			};
+			name = Debug;
+		};
+		47C0A0012F0000000000A00B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "fuziki.my-preview-2.screenshots";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/my-preview-2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/my-preview-2";
+			};
+			name = Release;
+		};
 		47D00D7F2FA2085200F217FE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = 47D00E0C2FA25E3B00F217FE /* Config */;
@@ -369,6 +493,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		47C0A0012F0000000000A009 /* Build configuration list for PBXNativeTarget "my-preview-2Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47C0A0012F0000000000A00A /* Debug */,
+				47C0A0012F0000000000A00B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		47D00D662FA2085100F217FE /* Build configuration list for PBXProject "my-preview-2" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -390,6 +523,18 @@
 /* End XCConfigurationList section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		478CF7CC30D44694000D5DC0 /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Core;
+		};
+		47C0A0012F0000000000A00C /* AppMain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AppMain;
+		};
+		47C0A0012F0000000000A00E /* Mocks */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Mocks;
+		};
 		47D00ECF2FC2DD7700F217FE /* AppMain */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AppMain;

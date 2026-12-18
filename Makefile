@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: test coverage build-device
+.PHONY: test coverage build-device screenshots
 
 MODULES_DIR := Modules
 COVERAGE_RESULT_REL := .build/coverage.xcresult
@@ -57,3 +57,7 @@ build-device:
 		CODE_SIGNING_ALLOWED=NO \
 		CODE_SIGNING_REQUIRED=NO \
 		CODE_SIGN_IDENTITY=""
+
+## README用のApp Store風スクリーンショットをシミュレータで撮影し、readme-assets/screenshots/ へ保存する
+screenshots:
+	@Scripts/capture-screenshots.sh
